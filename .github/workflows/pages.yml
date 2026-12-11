@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - run: scripts/build_site.sh
@@ -31,13 +31,24 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub Pages 배포는 GitHub 쪽 일시 오류("Deployment failed, try again later",
+      # 배포 파일 메타데이터 조회 실패)로 가끔 실패한다. 한 번 실패하면 1분 기다렸다가 다시 시도한다.
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: 배포 재시도 대기
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       # 실제 사이트가 방금 만든 버전을 내보내는지 확인한다 (배포는 성공했는데 예전 화면이 보이는 경우를 잡기 위해).
       - name: 배포 확인
         env:
-          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+          PAGE_URL: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
         run: |
           want="$(cat _site/version.json)"
           echo "기대 버전: $want"
