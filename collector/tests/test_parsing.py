@@ -65,7 +65,9 @@ def test_region_umd_filter():
     gangseo = next(r for r in config.REGIONS if r.code == "11500")
     ydp = next(r for r in config.REGIONS if r.code == "11560")
     mapo = next(r for r in config.REGIONS if r.code == "11440")
-    assert gangseo.accepts_umd("염창동") and not gangseo.accepts_umd("화곡동")
+    assert gangseo.accepts_umd("염창동") and not gangseo.accepts_umd("방화동")
+    # 화곡동은 발산역 거리로 가려낼 후보 동이라 단지 정보는 받아 본다 (전체 포함은 아님)
+    assert gangseo.accepts_umd("화곡동") and gangseo.is_candidate("화곡동") and not gangseo.is_whole("화곡동")
     assert ydp.accepts_umd("양평동5가") and ydp.accepts_umd("양평동") and not ydp.accepts_umd("여의도동")
     assert mapo.accepts_umd("아무동")
 

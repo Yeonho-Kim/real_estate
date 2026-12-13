@@ -25,7 +25,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
+      # 대기열에 있던 실행도 "요청한 시점"이 아니라 "시작하는 시점"의 최신 상태에서 출발하게 한다.
+      # 그러지 않으면 앞 실행이 올린 데이터를 못 보고 시작해, 데이터 커밋이 충돌하거나 예전 데이터를 배포한다.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - run: scripts/build_site.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

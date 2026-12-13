@@ -14,18 +14,18 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 
 from . import config
-from .geocode import GEO_VERSION, admin_dong, distance_m, find_kakao_place, geocode_complex
+from .geocode import GEO_VERSION, admin_dong, distance_m, find_kakao_place, find_station, geocode_complex
 from .http import QuotaExceeded
 from .kapt_api import fetch_basic, fetch_list
 from .store import now_iso, read_json, write_json
 
 log = logging.getLogger(__name__)
 
-REASONS = ("households", "rental", "mixed_use", "hdong", "umd", "no_basic", "not_fetched")
-CACHED_REASONS = ("households", "rental", "mixed_use", "hdong")  # 기본정보를 이미 받아 판단이 끝난 경우
+REASONS = ("households", "rental", "mixed_use", "hdong", "far", "umd", "no_basic", "not_fetched")
+CACHED_REASONS = ("households", "rental", "mixed_use", "hdong", "far")  # 기본정보를 이미 받아 판단이 끝난 경우
 # 기본정보를 다시 받아도 이어받는 값 (좌표, 카카오 장소, 거래 연결 정보)
 KEEP_KEYS = ("lat", "lng", "apt_seqs", "alt_lots", "kakao_place_id", "kakao_place_name",
-             "geo_v", "geo_source", "addr_lat", "addr_lng", "addr_source", "place_dist", "hdong")
+             "geo_v", "geo_source", "addr_lat", "addr_lng", "addr_source", "place_dist", "hdong", "station_dists")
 _QUOTA = object()
 
 
@@ -50,7 +50,8 @@ def _skip_record(record: dict, reason: str) -> dict:
         "kapt_code": record["kapt_code"], "name": record.get("name", ""), "sgg_name": record.get("sgg_name", ""),
         "umd": record.get("umd", ""), "households": record.get("households"), "ho_count": record.get("ho_count"),
         "sale_type": record.get("sale_type", ""), "apt_type": record.get("apt_type", ""),
-        "hdong": record.get("hdong"), "address": record.get("address", ""), "reason": reason,
+        "hdong": record.get("hdong"), "station_dists": record.get("station_dists"),
+        "address": record.get("address", ""), "reason": reason,
     }
 
 
@@ -73,9 +74,9 @@ def _reason_of(item: dict, region=None) -> str | None:
                               item.get("name", ""), item.get("kapt_code", ""))
     if reason:
         return reason
-    # 행정동으로 범위를 정한 지역: 이미 조회해 둔 행정동이 범위 밖이면 제외
-    if region is not None and region.hdong_filter and item.get("hdong") and not region.accepts_hdong(item["hdong"]):
-        return "hdong"
+    # 행정동·역 거리로 범위를 정한 지역: 이미 조회해 둔 값으로 범위 밖이 확인되면 제외
+    if region is not None and region.area_check(item.get("umd", ""), item.get("hdong"), item.get("station_dists")) is False:
+        return region.out_of_area_reason
     return None
 
 
@@ -193,32 +194,52 @@ def build(service_key: str, kakao_rest_key: str | None, geocode: bool = True, fu
         log.info("좌표: 이번에 %d곳 다시 구함, 출처별 %s, 카카오 장소 %d/%d",
                  len(todo_geo), sources, sum(1 for r in result if r.get("kakao_place_id")), len(result))
 
-        # 5) 행정동으로 범위를 정한 지역 (예: 검단구 아라동). 좌표가 속한 행정동을 조회해 범위 밖 단지를 뺀다.
+        # 5) 행정동·역 거리로 범위를 정한 지역 (예: 검단구 아라동, 발산역 반경 1km). 후보 법정동의 단지를 가려낸다.
+        stations = dict(read_json(config.COMPLEXES_FILE, {}).get("stations") or {})
         kept = []
         for record in result:
             region = config.REGION_BY_CODE.get(record.get("sgg_code", ""))
-            if region is None or not region.hdong_filter:
+            if region is None or region.is_whole(record.get("umd", "")):
                 kept.append(record)
                 continue
-            if not record.get("hdong"):
+            if region.hdong_filter and not record.get("hdong"):
                 record["hdong"] = admin_dong(kakao_rest_key, record.get("lat"), record.get("lng"))
-            if not record["hdong"]:
-                log.warning("행정동을 확인하지 못해 이번에는 제외합니다: %s", record["name"])
+            if region.stations and record.get("lat") is not None:
+                dists = {}
+                for st in region.stations:
+                    key = f"{region.code}:{st.name}"
+                    if key not in stations:
+                        found = find_station(kakao_rest_key, region.sido, region.names, st.name)
+                        if found:
+                            stations[key] = list(found)
+                            log.info("%s 좌표: %s", st.name, found)
+                        else:
+                            log.warning("역 좌표를 찾지 못했습니다: %s %s", region.name, st.name)
+                    if key in stations:
+                        dists[st.name] = distance_m(stations[key][0], stations[key][1], record["lat"], record["lng"])
+                record["station_dists"] = dists if len(dists) == len(region.stations) else None
+            verdict = region.area_check(record.get("umd", ""), record.get("hdong"), record.get("station_dists"))
+            if verdict is None:
+                log.warning("범위 안인지 확인하지 못해 이번에는 제외합니다: %s", record["name"])
                 skipped_items.append(_skip_record(record, "not_fetched"))
-            elif not region.accepts_hdong(record["hdong"]):
-                skipped_items.append(_skip_record(record, "hdong"))
+            elif verdict is False:
+                skipped_items.append(_skip_record(record, region.out_of_area_reason))
             else:
                 kept.append(record)
         if len(kept) != len(result):
-            log.info("행정동 범위 밖 단지 %d곳 제외", len(result) - len(kept))
+            log.info("행정동·역 거리 범위 밖 단지 %d곳 제외", len(result) - len(kept))
         result = kept
+        station_coords = stations
+    else:
+        station_coords = dict(read_json(config.COMPLEXES_FILE, {}).get("stations") or {})
 
     skipped = dict.fromkeys(REASONS, 0)
     for item in skipped_items:
         skipped[item["reason"]] += 1
 
     result.sort(key=lambda r: (r["sgg_code"], r["umd"], r["name"]))
-    master = {"generated_at": now_iso(), "count": len(result), "listed": listed, "skipped": skipped, "complexes": result}
+    master = {"generated_at": now_iso(), "count": len(result), "listed": listed, "skipped": skipped,
+              "stations": station_coords, "complexes": result}
     # 연결 규칙 버전을 지우면 다음 수집이 "규칙이 바뀌었다"고 보고 전체 기간을 다시 받는다. 그대로 넘긴다.
     previous_version = read_json(config.COMPLEXES_FILE, {}).get("match_version")
     if previous_version is not None:
@@ -230,6 +251,7 @@ def build(service_key: str, kakao_rest_key: str | None, geocode: bool = True, fu
         "generated_at": now_iso(),
         "note": "단지 마스터에서 제외한 단지. reason: households=세대수 미달, rental=임대 단지, mixed_use=주상복합, "
                 "umd=대상 법정동이 아님, hdong=대상 행정동이 아님(예: 원당동이지만 아라동 밖), "
+                "far=역 반경 밖(station_dists 는 역까지 직선거리 m), "
                 "no_basic=기본정보 없음, not_fetched=일일 한도 초과로 아직 확인 못함(다음 실행에서 이어서 받음)",
         "min_households": config.MIN_HOUSEHOLDS,
         "exclude_sale_types": list(config.EXCLUDE_SALE_TYPES),

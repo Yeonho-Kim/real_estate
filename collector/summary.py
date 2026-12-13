@@ -128,7 +128,8 @@ def build_summary(complexes: list[dict], recent_sale_events: list[dict]) -> dict
     summary = {
         "generated_at": now_iso(),
         "regions": [{"code": r.code, "name": r.name, "sido": r.sido, "umd_filter": list(r.umd_filter),
-                     "hdong_filter": list(r.hdong_filter)} for r in config.REGIONS],
+                     "hdong_filter": list(r.hdong_filter),
+                     "stations": [{"name": st.name, "radius_m": st.radius_m} for st in r.stations]} for r in config.REGIONS],
         "filters": {"min_households": config.MIN_HOUSEHOLDS, "area_min": config.AREA_MIN, "area_max": config.AREA_MAX},
         "complexes": items,
     }

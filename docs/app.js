@@ -132,8 +132,12 @@
   // ---------- 지역 이동 ----------
   // 수집 지역이 서로 멀리 떨어져 있어(서울 ↔ 인천 검단) 고르면 그 지역의 단지가 모두 보이도록 지도를 옮긴다.
   function regionLabel(r) {
-    const dongs = r.hdong_filter?.length ? r.hdong_filter.map((d) => (d.endsWith("동") ? d : d + "동")) : r.umd_filter || [];
-    return dongs.length ? `${r.name} ${dongs.join("·")}` : r.name;
+    const parts = [
+      ...(r.umd_filter || []),
+      ...(r.hdong_filter || []).map((d) => (d.endsWith("동") ? d : d + "동")),
+      ...(r.stations || []).map((st) => st.name),
+    ];
+    return parts.length ? `${r.name} ${parts.join("·")}` : r.name;
   }
   function buildRegionJump() {
     const sel = $("regionJump");

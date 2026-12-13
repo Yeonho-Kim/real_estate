@@ -69,6 +69,15 @@ def collect(service_key: str, months: list[str] | None = None, rematch: bool = F
             sales += [(region, s) for s in fetch_sales(service_key, region.code, ym)]
             rents += [(region, r) for r in fetch_rents(service_key, region.code, ym)]
 
+    # 후보 법정동(행정동·역 거리로 가려낸 동)은 실제로 단지가 남은 동의 거래만 본다.
+    # 그러지 않으면 화곡동·등촌동처럼 넓은 동의 범위 밖 단지 거래가 전부 "연결 못 한 거래"로 쌓인다.
+    master_umds: dict[str, set[str]] = defaultdict(set)
+    for c in complexes:
+        master_umds[c.get("sgg_code", "")].add(c.get("umd", ""))
+
+    def wanted(region, umd: str) -> bool:
+        return region.is_whole(umd) or (region.is_candidate(umd) and umd in master_umds[region.code])
+
     sales_by: dict[str, list[dict]] = defaultdict(list)
     rents_by: dict[str, list[dict]] = defaultdict(list)
     unmatched: dict[str, dict] = {}
@@ -90,7 +99,7 @@ def collect(service_key: str, months: list[str] | None = None, rematch: bool = F
 
     # 2) 매매를 먼저 연결한다. 매매에는 일련번호·도로명이 있어 확실하고, 여기서 확정된 지번을 전월세가 따라간다.
     for region, sale in sales:
-        if not region.accepts_umd(sale.umd) or not config.in_area_range(sale.area):
+        if not wanted(region, sale.umd) or not config.in_area_range(sale.area):
             continue
         stats["sales_filtered"] += 1
         c = index.match(sale.umd, sale.jibun, sale.apt_name, sale.apt_seq, sale.build_year, sale.road_name, sale.road_no)
@@ -99,7 +108,7 @@ def collect(service_key: str, months: list[str] | None = None, rematch: bool = F
             continue
         sales_by[c["kapt_code"]].append(sale.to_dict())
     for region, rent in rents:
-        if not region.accepts_umd(rent.umd) or not config.in_area_range(rent.area):
+        if not wanted(region, rent.umd) or not config.in_area_range(rent.area):
             continue
         stats["rents_filtered"] += 1
         c = index.match(rent.umd, rent.jibun, rent.apt_name, "", rent.build_year, rent.road_name, rent.road_no)

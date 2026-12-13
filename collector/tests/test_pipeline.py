@@ -229,7 +229,7 @@ def test_build_complexes_end_to_end_with_json_api(monkeypatch, tmp_data_dir):
                 page = params["pageNo"]
                 return Resp(listing(rows[page - 1:page], 2))
             if params["sigunguCode"] == "11500":
-                return Resp(listing([{"kaptCode": "G1", "kaptName": "화곡단지", "as3": "화곡동"}], 1))
+                return Resp(listing([{"kaptCode": "G1", "kaptName": "방화단지", "as3": "방화동"}], 1))
             return Resp(listing([], 0))
         if "getAphusBassInfoV5" in url:
             if params["kaptCode"] == "A13300001":
@@ -268,8 +268,8 @@ def test_build_complexes_end_to_end_with_json_api(monkeypatch, tmp_data_dir):
     assert saved["count"] == 1 and saved["skipped"]["households"] == 1 and saved["skipped"]["umd"] == 1
     assert saved["listed"]["마포구"] == 2 and saved["listed"]["강서구"] == 1
     skipped = json.loads(config.COMPLEXES_SKIPPED_FILE.read_text())["items"]
-    assert {(i["name"], i["reason"], i["households"]) for i in skipped} == {("작은단지", "households", 120), ("화곡단지", "umd", None)}
-    # 화곡동 단지는 기본정보를 부르지 않고 목록 단계에서 걸러진다
+    assert {(i["name"], i["reason"], i["households"]) for i in skipped} == {("작은단지", "households", 120), ("방화단지", "umd", None)}
+    # 대상이 아닌 동(방화동)의 단지는 기본정보를 부르지 않고 목록 단계에서 걸러진다
     assert not any(name == "getAphusBassInfoV5" and p.get("kaptCode") == "G1" for name, p in calls)
     assert sum(1 for name, p in calls if name == "getSigunguAptList4" and p["sigunguCode"] == "11440") == 2
     # 한 번 찾은 단지는 다시 찾지 않는다
@@ -752,6 +752,11 @@ def test_regions_cover_requested_areas():
     assert not ydp.accepts_umd("여의도동") and not ydp.accepts_umd("영등포동7가") and not ydp.accepts_umd("신길동")
     assert geomdan.sido == "인천" and geomdan.names == ("검단구", "서구", "서해구") and geomdan.legacy_codes == ("28260",)
     assert geomdan.accepts_umd("원당동") and geomdan.accepts_umd("당하동") and not geomdan.accepts_umd("마전동")
+    assert geomdan.is_candidate("원당동") and not geomdan.is_whole("원당동") and not geomdan.whole_district
+    # 후보 동의 단지는 행정동이 아라동일 때만 범위 안이다. 행정동을 아직 모르면 판단을 미룬다
+    assert geomdan.area_check("원당동", "아라1동", None) is True and geomdan.area_check("원당동", "원당동", None) is False
+    assert geomdan.area_check("원당동", None, None) is None and geomdan.area_check("마전동", "아라1동", None) is False
+    assert geomdan.out_of_area_reason == "hdong"
     assert all(geomdan.accepts_hdong(d) for d in ("아라동", "아라1동", "아라2동"))
     assert not geomdan.accepts_hdong("원당동") and not geomdan.accepts_hdong("당하동")
     assert by["11440"].accepts_hdong("아무동") and by["11440"].sido == "서울"      # 필터가 없으면 전부 허용
@@ -849,3 +854,108 @@ def test_short_address_for_any_province():
     assert short_address("서울특별시 영등포구 당산로 214") == "영등포구 당산로 214"
     assert short_address("경기도 성남시 분당구 판교로 1") == "성남시 분당구 판교로 1"
     assert short_address("영등포구 당산로 214") == "영등포구 당산로 214"
+
+
+def test_station_radius_region():
+    """강서구: 염창동은 전체, 그 밖의 후보 동은 발산역 반경 1km 안의 단지만."""
+    gangseo = config.REGION_BY_CODE["11500"]
+    st = gangseo.stations[0]
+    assert (st.name, st.radius_m) == ("발산역", 1000) and gangseo.out_of_area_reason == "far"
+    assert gangseo.area_check("염창동", None, None) is True                       # 전체 포함 동은 거리와 무관
+    assert gangseo.area_check("내발산동", None, {"발산역": 430}) is True
+    assert gangseo.area_check("마곡동", None, {"발산역": 1000}) is True             # 경계 포함
+    assert gangseo.area_check("화곡동", None, {"발산역": 1001}) is False
+    assert gangseo.area_check("등촌동", None, None) is None                        # 거리를 아직 모름
+    assert gangseo.area_check("방화동", None, {"발산역": 100}) is False             # 후보 동이 아님
+    # 다른 지역은 그대로
+    assert config.REGION_BY_CODE["11440"].area_check("아현동", None, None) is True
+    assert config.REGION_BY_CODE["11560"].area_check("당산동3가", None, None) is True
+    assert config.REGION_BY_CODE["11560"].area_check("여의도동", None, None) is False
+
+
+def test_find_station(monkeypatch):
+    from collector import geocode
+
+    seen = {}
+
+    def fake_search(rest_key, url, params):
+        seen.update(params)
+        return [
+            {"place_name": "발산역 5호선 9번출구", "address_name": "서울 강서구 마곡동 1", "x": "1", "y": "1", "category_group_code": "SW8"},
+            {"place_name": "발산역", "address_name": "부산 어딘가", "x": "2", "y": "2"},
+            {"place_name": "신발산역 1호선", "address_name": "서울 강서구 마곡동 2", "x": "3", "y": "3"},
+            {"place_name": "발산역 5호선", "address_name": "서울 강서구 마곡동 727-1466", "road_address_name": "서울 강서구 공항대로 지하 267", "x": "126.8376", "y": "37.5586"},
+        ]
+
+    monkeypatch.setattr(geocode, "_search", fake_search)
+    # 출구·다른 지역·이름만 비슷한 역은 건너뛰고 역 자체만 고른다
+    found = geocode.find_station("K", "서울", ("강서구",), "발산역")
+    assert seen["category_group_code"] == "SW8" and seen["query"] == "서울 발산역"
+    assert found == (37.5586, 126.8376)
+    monkeypatch.setattr(geocode, "_search", lambda *a: [])
+    assert geocode.find_station("K", "서울", ("강서구",), "발산역") is None
+
+
+def test_station_filter_in_build_and_trade_scope(monkeypatch, tmp_data_dir):
+    """발산역 반경으로 단지를 가려내고, 거래는 단지가 남은 동만 본다."""
+    from collector import build_complexes, collect_trades, molit_api
+    from collector.kapt_api import parse_basic
+
+    from .test_parsing import KAPT_BASIC_JSON
+
+    gangseo = config.REGION_BY_CODE["11500"]
+    monkeypatch.setattr(config, "REGIONS", (gangseo,))
+    listing = [{"kapt_code": c, "name": c, "as3": d} for c, d in
+               (("NEAR", "내발산동"), ("FAR", "화곡동"), ("YC", "염창동"), ("BANGHWA", "방화동"))]
+    monkeypatch.setattr(build_complexes, "fetch_list", lambda key, code: listing)
+    dong = {c["kapt_code"]: c["as3"] for c in listing}
+    asked = []
+
+    def fake_basic(key, code):
+        asked.append(code)
+        data = json.loads(KAPT_BASIC_JSON)
+        data["response"]["body"]["item"].update(kaptCode=code, kaptName=code, kaptdaCnt=800, codeAptNm="아파트",
+                                                kaptAddr=f"서울특별시 강서구 {dong[code]} 10 단지", doroJuso="서울특별시 강서구 공항대로 1")
+        return parse_basic(json.dumps(data))
+
+    monkeypatch.setattr(build_complexes, "fetch_basic", fake_basic)
+    station = (37.5586, 126.8376)
+    coords = {"NEAR": (37.5560, 126.8376), "FAR": (37.5400, 126.8376), "YC": (37.5560, 126.8740)}   # 약 290m, 2km, 3km
+    monkeypatch.setattr(build_complexes, "geocode_complex", lambda key, rec: (*coords[rec["kapt_code"]], "road"))
+    monkeypatch.setattr(build_complexes, "find_kakao_place", lambda *a: None)
+    station_calls = []
+    monkeypatch.setattr(build_complexes, "find_station", lambda key, sido, names, name: (station_calls.append(name), station)[1])
+
+    result = build_complexes.build("KEY", "REST")
+    assert sorted(asked) == ["FAR", "NEAR", "YC"]                       # 방화동은 후보가 아니라 받지 않는다
+    assert sorted(c["kapt_code"] for c in result) == ["NEAR", "YC"]     # 염창동은 멀어도 포함, 화곡동의 먼 단지는 제외
+    near = next(c for c in result if c["kapt_code"] == "NEAR")
+    assert 250 < near["station_dists"]["발산역"] < 330
+    assert "station_dists" not in next(c for c in result if c["kapt_code"] == "YC")     # 전체 포함 동은 거리를 재지 않는다
+    master = json.loads(config.COMPLEXES_FILE.read_text())
+    assert master["stations"] == {"11500:발산역": [37.5586, 126.8376]} and station_calls == ["발산역"]
+    skipped = {i["kapt_code"]: i for i in json.loads(config.COMPLEXES_SKIPPED_FILE.read_text())["items"]}
+    assert skipped["FAR"]["reason"] == "far" and 1900 < skipped["FAR"]["station_dists"]["발산역"] < 2200
+    assert skipped["BANGHWA"]["reason"] == "umd"
+
+    # 다음 재생성: 먼 단지와 역 좌표는 다시 조회하지 않는다
+    asked.clear(); station_calls.clear()
+    result = build_complexes.build("KEY", "REST")
+    assert asked == [] and station_calls == [] and sorted(c["kapt_code"] for c in result) == ["NEAR", "YC"]
+
+    # 거래: 후보 동은 단지가 남은 동(내발산동)만 본다. 화곡동 거래는 연결 못 한 거래로 쌓이지 않는다
+    def sale(umd, jibun, name):
+        s = molit_api.parse_sales(SALE_XML)[0][0]
+        s.umd, s.jibun, s.apt_name, s.apt_seq, s.road_name, s.road_no = umd, jibun, name, f"11500-{name}", "", ""
+        s.key = f"{name}|{umd}"
+        return s
+
+    monkeypatch.setattr(collect_trades, "fetch_sales", lambda k, lawd, ym: [
+        sale("내발산동", "10", "NEAR"), sale("내발산동", "999", "내발산의다른단지"), sale("화곡동", "10", "FAR"),
+        sale("염창동", "10", "YC"), sale("염창동", "777", "염창의작은단지"), sale("방화동", "1", "방화"),
+    ])
+    monkeypatch.setattr(collect_trades, "fetch_rents", lambda k, lawd, ym: [])
+    out = collect_trades.collect("KEY", ["202610"])
+    assert sorted(out["sales_by"]) == ["NEAR", "YC"]
+    unmatched = {i["where"].split("|")[1] for i in json.loads(config.UNMATCHED_FILE.read_text())["items"]}
+    assert unmatched == {"내발산동", "염창동"}                               # 화곡동·방화동 거래는 아예 보지 않는다

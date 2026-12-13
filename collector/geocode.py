@@ -116,6 +116,19 @@ def admin_dong(rest_key: str, lat: float, lng: float) -> str | None:
     return None
 
 
+def find_station(rest_key: str, sido: str, names: tuple[str, ...], station_name: str) -> tuple[float, float] | None:
+    """지하철역 좌표. 카카오 장소 분류가 지하철역(SW8)이고, 이름이 같고, 그 구에 있는 곳만 인정한다."""
+    docs = _search(rest_key, config.KAKAO_KEYWORD_URL, {"query": f"{sido} {station_name}", "category_group_code": "SW8", "size": 15})
+    for doc in docs:
+        place = (doc.get("place_name") or "").strip()
+        address = f" {doc.get('address_name', '')} {doc.get('road_address_name', '')} "
+        # '발산역' 또는 '발산역 5호선' 만 인정한다. '발산역 5호선 9번출구', '신발산역' 은 아니다.
+        is_station = place == station_name or re.fullmatch(re.escape(station_name) + r" \S*선", place) is not None
+        if is_station and any(f" {n} " in address for n in names):
+            return float(doc["y"]), float(doc["x"])
+    return None
+
+
 def distance_m(lat1: float, lng1: float, lat2: float, lng2: float) -> int:
     """두 좌표 사이 거리(m). 수 km 이내에서 충분히 정확한 근사."""
     import math
