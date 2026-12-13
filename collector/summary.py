@@ -86,8 +86,8 @@ def search_name(kapt_name: str, trade_names: list[str]) -> str:
 
 
 def short_address(road_address: str) -> str:
-    """'서울특별시 마포구 마포대로 195' → '마포구 마포대로 195'"""
-    return re.sub(r"^서울(특별시)?\s*", "", (road_address or "").strip())
+    """'서울특별시 마포구 마포대로 195' → '마포구 마포대로 195', '인천광역시 검단구 …' → '검단구 …'"""
+    return re.sub(r"^\S+?(특별시|광역시|특별자치시|특별자치도|도)\s+", "", (road_address or "").strip())
 
 
 def build_summary(complexes: list[dict], recent_sale_events: list[dict]) -> dict:
@@ -110,7 +110,9 @@ def build_summary(complexes: list[dict], recent_sale_events: list[dict]) -> dict
             "addr": short_address(c.get("road_address", "")),
             "kakao_place_id": c.get("kakao_place_id") or "",
             "sgg": c["sgg_name"],
+            "sgg_code": c.get("sgg_code", ""),
             "umd": c["umd"],
+            "hdong": c.get("hdong") or "",
             "lat": c.get("lat"),
             "lng": c.get("lng"),
             "households": c["households"],
@@ -125,7 +127,8 @@ def build_summary(complexes: list[dict], recent_sale_events: list[dict]) -> dict
         })
     summary = {
         "generated_at": now_iso(),
-        "regions": [{"code": r.code, "name": r.name, "umd_filter": list(r.umd_filter)} for r in config.REGIONS],
+        "regions": [{"code": r.code, "name": r.name, "sido": r.sido, "umd_filter": list(r.umd_filter),
+                     "hdong_filter": list(r.hdong_filter)} for r in config.REGIONS],
         "filters": {"min_households": config.MIN_HOUSEHOLDS, "area_min": config.AREA_MIN, "area_max": config.AREA_MAX},
         "complexes": items,
     }

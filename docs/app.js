@@ -126,6 +126,38 @@
     state.map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
     kakao.maps.event.addListener(state.map, "zoom_changed", refreshMarkers);
     buildMarkers();
+    buildRegionJump();
+  }
+
+  // ---------- 지역 이동 ----------
+  // 수집 지역이 서로 멀리 떨어져 있어(서울 ↔ 인천 검단) 고르면 그 지역의 단지가 모두 보이도록 지도를 옮긴다.
+  function regionLabel(r) {
+    const dongs = r.hdong_filter?.length ? r.hdong_filter.map((d) => (d.endsWith("동") ? d : d + "동")) : r.umd_filter || [];
+    return dongs.length ? `${r.name} ${dongs.join("·")}` : r.name;
+  }
+  function buildRegionJump() {
+    const sel = $("regionJump");
+    if (!sel) return;
+    const complexes = (state.summary?.complexes || []).filter((c) => c.lat != null && c.lng != null);
+    const counts = {};
+    for (const c of complexes) counts[c.sgg] = (counts[c.sgg] || 0) + 1;
+    const regions = (state.summary?.regions || []).filter((r) => counts[r.name]);
+    sel.innerHTML = `<option value="">지역 이동</option>` + regions.map((r) => `<option value="${esc(r.name)}">${esc(regionLabel(r))} (${counts[r.name]})</option>`).join("");
+    sel.hidden = regions.length < 2;
+    sel.addEventListener("change", () => {
+      const targets = complexes.filter((c) => c.sgg === sel.value);
+      if (!targets.length) return;
+      const { kakao } = window;
+      if (targets.length === 1) {
+        state.map.setCenter(new kakao.maps.LatLng(targets[0].lat, targets[0].lng));
+        state.map.setLevel(4);
+      } else {
+        const bounds = new kakao.maps.LatLngBounds();
+        for (const c of targets) bounds.extend(new kakao.maps.LatLng(c.lat, c.lng));
+        state.map.setBounds(bounds);
+      }
+      refreshMarkers();
+    });
   }
 
   function markerHtml(c) {

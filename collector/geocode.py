@@ -42,52 +42,77 @@ def _search(rest_key: str, url: str, params: dict) -> list[dict]:
     return resp.json().get("documents") or []
 
 
-def geocode_road(rest_key: str, sgg_name: str, road: str, number: str) -> tuple[float, float] | None:
+def _area(record: dict) -> tuple[str, tuple[str, ...]]:
+    """단지가 속한 지역의 (시·도 이름, 인정할 구 이름들). 구 이름이 바뀐 지역은 옛 이름도 함께 본다."""
+    region = config.REGION_BY_CODE.get(record.get("sgg_code", ""))
+    if region:
+        return region.sido, region.names
+    return "서울", (record.get("sgg_name", ""),)
+
+
+def geocode_road(rest_key: str, sido: str, names: tuple[str, ...], road: str, number: str) -> tuple[float, float] | None:
     """도로명 주소 → 좌표. 돌아온 결과의 구·도로명·건물번호가 같을 때만 인정한다."""
     if not road or not number:
         return None
-    for doc in _search(rest_key, config.KAKAO_ADDRESS_URL, {"query": f"서울 {sgg_name} {road} {number}", "size": 5}):
-        ra = doc.get("road_address") or {}
-        if (ra.get("region_2depth_name") == sgg_name and ra.get("road_name") == road
-                and _number(ra.get("main_building_no"), ra.get("sub_building_no")) == number):
-            return float(ra.get("y") or doc["y"]), float(ra.get("x") or doc["x"])
+    for name in names:
+        for doc in _search(rest_key, config.KAKAO_ADDRESS_URL, {"query": f"{sido} {name} {road} {number}", "size": 5}):
+            ra = doc.get("road_address") or {}
+            if (ra.get("region_2depth_name") in names and ra.get("road_name") == road
+                    and _number(ra.get("main_building_no"), ra.get("sub_building_no")) == number):
+                return float(ra.get("y") or doc["y"]), float(ra.get("x") or doc["x"])
     return None
 
 
-def geocode_lot(rest_key: str, sgg_name: str, umd: str, jibun: str) -> tuple[float, float] | None:
+def geocode_lot(rest_key: str, sido: str, names: tuple[str, ...], umd: str, jibun: str) -> tuple[float, float] | None:
     """지번 주소 → 좌표. 돌아온 결과의 구·동·지번이 같을 때만 인정한다."""
     if not umd or not jibun:
         return None
-    for doc in _search(rest_key, config.KAKAO_ADDRESS_URL, {"query": f"서울 {sgg_name} {umd} {jibun}", "size": 5}):
-        ad = doc.get("address") or {}
-        dong = ad.get("region_3depth_name") or ad.get("region_3depth_h_name") or ""
-        if (ad.get("region_2depth_name") == sgg_name and dong == umd
-                and _number(ad.get("main_address_no"), ad.get("sub_address_no")) == jibun):
-            return float(ad.get("y") or doc["y"]), float(ad.get("x") or doc["x"])
+    for name in names:
+        for doc in _search(rest_key, config.KAKAO_ADDRESS_URL, {"query": f"{sido} {name} {umd} {jibun}", "size": 5}):
+            ad = doc.get("address") or {}
+            dong = ad.get("region_3depth_name") or ad.get("region_3depth_h_name") or ""
+            if (ad.get("region_2depth_name") in names and dong == umd
+                    and _number(ad.get("main_address_no"), ad.get("sub_address_no")) == jibun):
+                return float(ad.get("y") or doc["y"]), float(ad.get("x") or doc["x"])
     return None
 
 
-def geocode_keyword(rest_key: str, sgg_name: str, name: str) -> tuple[float, float] | None:
+def geocode_keyword(rest_key: str, sido: str, names: tuple[str, ...], name: str) -> tuple[float, float] | None:
     """마지막 수단: 단지명 검색. 구가 맞는 아파트 장소만 인정한다."""
-    for doc in _search(rest_key, config.KAKAO_KEYWORD_URL, {"query": f"서울 {sgg_name} {name}", "size": 5}):
-        if is_apartment_place(doc) and f" {sgg_name} " in f" {doc.get('address_name', '')} ":
-            return float(doc["y"]), float(doc["x"])
+    for sgg in names:
+        for doc in _search(rest_key, config.KAKAO_KEYWORD_URL, {"query": f"{sido} {sgg} {name}", "size": 5}):
+            address = f" {doc.get('address_name', '')} "
+            if is_apartment_place(doc) and any(f" {n} " in address for n in names):
+                return float(doc["y"]), float(doc["x"])
     return None
 
 
 def geocode_complex(rest_key: str, record: dict) -> tuple[float, float, str] | None:
     """단지의 주소 좌표. 반환: (위도, 경도, 출처) — 출처는 road / lot / keyword."""
     road, number = split_road(record.get("road_address", ""))
-    sgg = record.get("sgg_name", "")
-    coords = geocode_road(rest_key, sgg, road, number)
+    sido, names = _area(record)
+    coords = geocode_road(rest_key, sido, names, road, number)
     if coords:
         return (*coords, "road")
-    coords = geocode_lot(rest_key, sgg, record.get("umd", ""), record.get("jibun", ""))
+    coords = geocode_lot(rest_key, sido, names, record.get("umd", ""), record.get("jibun", ""))
     if coords:
         return (*coords, "lot")
-    coords = geocode_keyword(rest_key, sgg, record.get("name", ""))
+    coords = geocode_keyword(rest_key, sido, names, record.get("name", ""))
     if coords:
         return (*coords, "keyword")
+    return None
+
+
+def admin_dong(rest_key: str, lat: float, lng: float) -> str | None:
+    """좌표가 속한 행정동 이름 (예: '아라1동'). 조회에 실패하면 None.
+
+    카카오 coord2regioncode 는 법정동(B)과 행정동(H)을 함께 돌려준다. 행정동을 쓴다.
+    """
+    if lat is None or lng is None:
+        return None
+    for doc in _search(rest_key, config.KAKAO_COORD2REGION_URL, {"x": lng, "y": lat}):
+        if doc.get("region_type") == "H" and doc.get("region_3depth_name"):
+            return doc["region_3depth_name"]
     return None
 
 

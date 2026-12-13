@@ -14,18 +14,18 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 
 from . import config
-from .geocode import GEO_VERSION, distance_m, find_kakao_place, geocode_complex
+from .geocode import GEO_VERSION, admin_dong, distance_m, find_kakao_place, geocode_complex
 from .http import QuotaExceeded
 from .kapt_api import fetch_basic, fetch_list
 from .store import now_iso, read_json, write_json
 
 log = logging.getLogger(__name__)
 
-REASONS = ("households", "rental", "mixed_use", "umd", "no_basic", "not_fetched")
-CACHED_REASONS = ("households", "rental", "mixed_use")  # 기본정보를 이미 받아 판단이 끝난 경우
+REASONS = ("households", "rental", "mixed_use", "hdong", "umd", "no_basic", "not_fetched")
+CACHED_REASONS = ("households", "rental", "mixed_use", "hdong")  # 기본정보를 이미 받아 판단이 끝난 경우
 # 기본정보를 다시 받아도 이어받는 값 (좌표, 카카오 장소, 거래 연결 정보)
 KEEP_KEYS = ("lat", "lng", "apt_seqs", "alt_lots", "kakao_place_id", "kakao_place_name",
-             "geo_v", "geo_source", "addr_lat", "addr_lng", "addr_source", "place_dist")
+             "geo_v", "geo_source", "addr_lat", "addr_lng", "addr_source", "place_dist", "hdong")
 _QUOTA = object()
 
 
@@ -50,7 +50,7 @@ def _skip_record(record: dict, reason: str) -> dict:
         "kapt_code": record["kapt_code"], "name": record.get("name", ""), "sgg_name": record.get("sgg_name", ""),
         "umd": record.get("umd", ""), "households": record.get("households"), "ho_count": record.get("ho_count"),
         "sale_type": record.get("sale_type", ""), "apt_type": record.get("apt_type", ""),
-        "address": record.get("address", ""), "reason": reason,
+        "hdong": record.get("hdong"), "address": record.get("address", ""), "reason": reason,
     }
 
 
@@ -68,9 +68,15 @@ def exclusion_reason(households: int | None, sale_type: str, apt_type: str = "",
     return None
 
 
-def _reason_of(item: dict) -> str | None:
-    return exclusion_reason(item.get("households"), item.get("sale_type", ""), item.get("apt_type", ""),
-                            item.get("name", ""), item.get("kapt_code", ""))
+def _reason_of(item: dict, region=None) -> str | None:
+    reason = exclusion_reason(item.get("households"), item.get("sale_type", ""), item.get("apt_type", ""),
+                              item.get("name", ""), item.get("kapt_code", ""))
+    if reason:
+        return reason
+    # 행정동으로 범위를 정한 지역: 이미 조회해 둔 행정동이 범위 밖이면 제외
+    if region is not None and region.hdong_filter and item.get("hdong") and not region.accepts_hdong(item["hdong"]):
+        return "hdong"
+    return None
 
 
 def build(service_key: str, kakao_rest_key: str | None, geocode: bool = True, full: bool = False) -> list[dict]:
@@ -91,22 +97,28 @@ def build(service_key: str, kakao_rest_key: str | None, geocode: bool = True, fu
     todo: list[tuple] = []
     for region in config.REGIONS:
         entries = fetch_list(service_key, region.code)
+        for legacy in region.legacy_codes:
+            if entries:
+                break
+            # 구가 새로 생긴 지역: 새 코드에 아직 단지가 없으면 옛 코드 목록에서 찾는다 (아래 법정동 필터로 걸러진다)
+            log.warning("%s(%s) 단지 목록이 비어 옛 코드 %s 로 다시 조회합니다.", region.name, region.code, legacy)
+            entries = fetch_list(service_key, legacy)
         listed[region.name] = len(entries)
         for entry in entries:
             code = entry["kapt_code"]
             if entry.get("as3") and not region.accepts_umd(entry["as3"]):
                 skipped_items.append(_skip(entry, region, "umd"))
-            elif code in existing and _reason_of(existing[code]):
-                skipped_items.append(_skip_record(existing[code], _reason_of(existing[code])))
+            elif code in existing and _reason_of(existing[code], region):
+                skipped_items.append(_skip_record(existing[code], _reason_of(existing[code], region)))
             elif code in existing and "apt_type" in existing[code]:
                 record = dict(existing[code])
                 record.setdefault("ho_count", None)
                 result.append(record)
-            elif code in known_skipped and _reason_of(known_skipped[code]):
+            elif code in known_skipped and _reason_of(known_skipped[code], region):
                 item = dict(known_skipped[code])
                 item.setdefault("sale_type", "")
                 item.setdefault("apt_type", "")
-                item["reason"] = _reason_of(item)
+                item["reason"] = _reason_of(item, region)
                 skipped_items.append(item)
             else:
                 # 처음 보는 단지이거나, 예전에 받아 둔 정보에 단지 분류(apt_type)가 없는 단지 → 기본정보를 받는다
@@ -181,6 +193,26 @@ def build(service_key: str, kakao_rest_key: str | None, geocode: bool = True, fu
         log.info("좌표: 이번에 %d곳 다시 구함, 출처별 %s, 카카오 장소 %d/%d",
                  len(todo_geo), sources, sum(1 for r in result if r.get("kakao_place_id")), len(result))
 
+        # 5) 행정동으로 범위를 정한 지역 (예: 검단구 아라동). 좌표가 속한 행정동을 조회해 범위 밖 단지를 뺀다.
+        kept = []
+        for record in result:
+            region = config.REGION_BY_CODE.get(record.get("sgg_code", ""))
+            if region is None or not region.hdong_filter:
+                kept.append(record)
+                continue
+            if not record.get("hdong"):
+                record["hdong"] = admin_dong(kakao_rest_key, record.get("lat"), record.get("lng"))
+            if not record["hdong"]:
+                log.warning("행정동을 확인하지 못해 이번에는 제외합니다: %s", record["name"])
+                skipped_items.append(_skip_record(record, "not_fetched"))
+            elif not region.accepts_hdong(record["hdong"]):
+                skipped_items.append(_skip_record(record, "hdong"))
+            else:
+                kept.append(record)
+        if len(kept) != len(result):
+            log.info("행정동 범위 밖 단지 %d곳 제외", len(result) - len(kept))
+        result = kept
+
     skipped = dict.fromkeys(REASONS, 0)
     for item in skipped_items:
         skipped[item["reason"]] += 1
@@ -196,7 +228,8 @@ def build(service_key: str, kakao_rest_key: str | None, geocode: bool = True, fu
     skipped_items.sort(key=lambda i: (i["reason"], i["sgg_name"], -(i["households"] or 0), i["name"]))
     write_json(config.COMPLEXES_SKIPPED_FILE, {
         "generated_at": now_iso(),
-        "note": "단지 마스터에서 제외한 단지. reason: households=세대수 미달, rental=임대 단지, mixed_use=주상복합, umd=대상 동이 아님, "
+        "note": "단지 마스터에서 제외한 단지. reason: households=세대수 미달, rental=임대 단지, mixed_use=주상복합, "
+                "umd=대상 법정동이 아님, hdong=대상 행정동이 아님(예: 원당동이지만 아라동 밖), "
                 "no_basic=기본정보 없음, not_fetched=일일 한도 초과로 아직 확인 못함(다음 실행에서 이어서 받음)",
         "min_households": config.MIN_HOUSEHOLDS,
         "exclude_sale_types": list(config.EXCLUDE_SALE_TYPES),
@@ -208,8 +241,8 @@ def build(service_key: str, kakao_rest_key: str | None, geocode: bool = True, fu
     if removed:
         log.info("마스터에서 빠진 단지의 거래 파일 %d개를 지웠습니다.", removed)
     if skipped["not_fetched"]:
-        log.warning("일일 한도 때문에 %d개 단지를 확인하지 못했습니다. 내일 '단지 마스터 다시 만들기'로 다시 실행하면 이어서 받습니다.",
-                    skipped["not_fetched"])
+        log.warning("%d개 단지를 이번에 확인하지 못했습니다 (일일 한도 초과 또는 행정동 조회 실패). "
+                    "'단지 마스터 다시 만들기'로 다시 실행하면 이어서 받습니다.", skipped["not_fetched"])
     return result
 
 

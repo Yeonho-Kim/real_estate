@@ -742,3 +742,110 @@ def test_recent_sales_list_with_price_change(tmp_data_dir):
     assert all(e["type"] != "new_rent" for e in data["recent_sales"])
     kept = diff.save_changes([], False, cx)
     assert [e["record"]["key"] for e in kept] == [e["record"]["key"] for e in saved]
+
+
+def test_regions_cover_requested_areas():
+    """수집 대상: 기존 지역 + 당산동·문래동(영등포구) + 검단구 아라동."""
+    by = config.REGION_BY_CODE
+    ydp, geomdan = by["11560"], by["28290"]
+    assert all(ydp.accepts_umd(d) for d in ("양평동5가", "당산동", "당산동3가", "당산동6가", "문래동3가", "문래동6가"))
+    assert not ydp.accepts_umd("여의도동") and not ydp.accepts_umd("영등포동7가") and not ydp.accepts_umd("신길동")
+    assert geomdan.sido == "인천" and geomdan.names == ("검단구", "서구", "서해구") and geomdan.legacy_codes == ("28260",)
+    assert geomdan.accepts_umd("원당동") and geomdan.accepts_umd("당하동") and not geomdan.accepts_umd("마전동")
+    assert all(geomdan.accepts_hdong(d) for d in ("아라동", "아라1동", "아라2동"))
+    assert not geomdan.accepts_hdong("원당동") and not geomdan.accepts_hdong("당하동")
+    assert by["11440"].accepts_hdong("아무동") and by["11440"].sido == "서울"      # 필터가 없으면 전부 허용
+
+
+def test_geocode_outside_seoul_and_renamed_district(monkeypatch):
+    """인천 검단구: 검색어에 '인천'을 붙이고, 결과가 옛 구 이름(서구)으로 와도 인정한다."""
+    from collector import geocode
+
+    queries, answers = [], {}
+
+    def fake_search(rest_key, url, params):
+        queries.append((url.rsplit("/", 1)[-1], params.get("query", (params.get("x"), params.get("y")))))
+        return answers.get(params.get("query"), answers.get("coord", []) if "coord2regioncode" in url else [])
+
+    monkeypatch.setattr(geocode, "_search", fake_search)
+    rec = {"name": "검단신도시푸르지오더베뉴", "sgg_code": "28290", "sgg_name": "검단구", "umd": "원당동", "jibun": "1068",
+           "road_address": "인천광역시 서구 이음대로 392"}
+    old_name = {"x": "0", "y": "0", "road_address": {"region_2depth_name": "서구", "road_name": "이음대로",
+                "main_building_no": "392", "sub_building_no": "", "x": "126.7101", "y": "37.5951"}}
+    # 새 이름으로는 결과가 없고 옛 이름으로만 나오는 경우
+    answers["인천 서구 이음대로 392"] = [old_name]
+    assert geocode.geocode_complex("K", rec) == (37.5951, 126.7101, "road")
+    assert queries[:2] == [("address.json", "인천 검단구 이음대로 392"), ("address.json", "인천 서구 이음대로 392")]
+    # 다른 구의 같은 도로명은 인정하지 않는다
+    answers["인천 서구 이음대로 392"] = [dict(old_name, road_address=dict(old_name["road_address"], region_2depth_name="계양구"))]
+    assert geocode.geocode_complex("K", rec) is None
+
+    # 좌표 → 행정동: 법정동(B)이 아니라 행정동(H)을 쓴다
+    answers["coord"] = [{"region_type": "B", "region_3depth_name": "원당동"}, {"region_type": "H", "region_3depth_name": "아라1동"}]
+    assert geocode.admin_dong("K", 37.5951, 126.7101) == "아라1동"
+    answers["coord"] = [{"region_type": "B", "region_3depth_name": "원당동"}]
+    assert geocode.admin_dong("K", 37.5951, 126.7101) is None
+    assert geocode.admin_dong("K", None, None) is None
+
+
+def test_admin_dong_filter_in_build(monkeypatch, tmp_data_dir):
+    """검단구: 원당동·당하동 단지 가운데 좌표가 아라동 안에 있는 단지만 남긴다."""
+    from collector import build_complexes
+    from collector.kapt_api import parse_basic
+
+    from .test_parsing import KAPT_BASIC_JSON
+
+    geomdan = config.REGION_BY_CODE["28290"]
+    monkeypatch.setattr(config, "REGIONS", (geomdan,))
+    lists = {"28290": [], "28260": [
+        {"kapt_code": "ARA1", "name": "아라단지", "as3": "원당동"}, {"kapt_code": "OUT1", "name": "원당구도심", "as3": "원당동"},
+        {"kapt_code": "FAIL", "name": "조회실패", "as3": "당하동"}, {"kapt_code": "CHEONGRA", "name": "청라단지", "as3": "청라동"},
+    ]}
+    asked_lists, asked_basic, asked_dong = [], [], []
+    monkeypatch.setattr(build_complexes, "fetch_list", lambda key, code: (asked_lists.append(code), lists[code])[1])
+
+    def fake_basic(key, code):
+        asked_basic.append(code)
+        data = json.loads(KAPT_BASIC_JSON)
+        data["response"]["body"]["item"].update(kaptCode=code, kaptName=code, kaptdaCnt=800, codeAptNm="아파트",
+                                                kaptAddr="인천광역시 검단구 원당동 1068 단지", doroJuso="인천광역시 검단구 이음대로 392")
+        return parse_basic(json.dumps(data))
+
+    monkeypatch.setattr(build_complexes, "fetch_basic", fake_basic)
+    monkeypatch.setattr(build_complexes, "geocode_complex", lambda key, rec: (37.59, 126.71, "road"))
+    monkeypatch.setattr(build_complexes, "find_kakao_place", lambda *a: None)
+    dongs = {"ARA1": "아라1동", "OUT1": "원당동", "FAIL": None}
+    monkeypatch.setattr(build_complexes, "admin_dong", lambda key, lat, lng: None)
+
+    def fake_dong_by_record(key, lat, lng):
+        raise AssertionError("record 별로 바꿔 끼운다")
+
+    # admin_dong 은 좌표만 받으므로, 단지별로 다른 답을 주기 위해 좌표를 단지마다 다르게 만든다
+    coords = {"ARA1": 37.591, "OUT1": 37.592, "FAIL": 37.593}
+    monkeypatch.setattr(build_complexes, "geocode_complex", lambda key, rec: (coords[rec["kapt_code"]], 126.71, "road"))
+    by_lat = {v: k for k, v in coords.items()}
+    monkeypatch.setattr(build_complexes, "admin_dong", lambda key, lat, lng: (asked_dong.append(by_lat[lat]), dongs[by_lat[lat]])[1])
+
+    result = build_complexes.build("KEY", "REST")
+    assert asked_lists == ["28290", "28260"]                        # 새 코드가 비어 옛 코드로 다시 조회
+    assert sorted(asked_basic) == ["ARA1", "FAIL", "OUT1"]          # 청라동은 법정동 필터에서 먼저 빠짐
+    assert [c["kapt_code"] for c in result] == ["ARA1"]
+    assert result[0]["hdong"] == "아라1동" and result[0]["sgg_code"] == "28290" and result[0]["sgg_name"] == "검단구"
+    skipped = {i["kapt_code"]: (i["reason"], i.get("hdong")) for i in json.loads(config.COMPLEXES_SKIPPED_FILE.read_text())["items"]}
+    assert skipped == {"OUT1": ("hdong", "원당동"), "FAIL": ("not_fetched", None), "CHEONGRA": ("umd", None)}
+
+    # 다음 재생성: 범위 밖으로 확인된 단지는 다시 조회하지 않고, 실패했던 단지만 다시 시도한다
+    asked_basic.clear(); asked_dong.clear()
+    dongs["FAIL"] = "아라2동"
+    result = build_complexes.build("KEY", "REST")
+    assert asked_basic == ["FAIL"] and asked_dong == ["FAIL"]
+    assert sorted(c["kapt_code"] for c in result) == ["ARA1", "FAIL"]
+
+
+def test_short_address_for_any_province():
+    from collector.summary import short_address
+
+    assert short_address("인천광역시 검단구 이음대로 392") == "검단구 이음대로 392"
+    assert short_address("서울특별시 영등포구 당산로 214") == "영등포구 당산로 214"
+    assert short_address("경기도 성남시 분당구 판교로 1") == "성남시 분당구 판교로 1"
+    assert short_address("영등포구 당산로 214") == "영등포구 당산로 214"

@@ -24,12 +24,20 @@ OVERRIDES_FILE = ROOT / "collector" / "overrides.json"
 
 @dataclass(frozen=True)
 class Region:
-    """시군구 단위 수집 대상. umd_filter 가 비어 있으면 구 전체."""
+    """시군구 단위 수집 대상. 필터가 모두 비어 있으면 구 전체."""
 
     code: str  # 법정동코드 앞 5자리 (LAWD_CD / sigunguCode)
     name: str
     # 법정동명 접두어 목록. 예: ("염창동",) 또는 ("양평동",) → 양평동1가~6가 포함
     umd_filter: tuple[str, ...] = field(default_factory=tuple)
+    sido: str = "서울"  # 주소 검색에 붙이는 시·도 이름
+    # 행정동명 접두어 목록. 실거래·K-apt 자료는 법정동만 알려 주므로, 행정동으로 범위를 정하려면
+    # 단지 좌표가 속한 행정동을 카카오 API 로 조회해 가려낸다. 예: ("아라",) → 아라동, 아라1동, 아라2동
+    hdong_filter: tuple[str, ...] = field(default_factory=tuple)
+    # 구 이름이 바뀐 지역에서, 주소 검색 결과에 옛 이름이 나와도 인정하기 위한 이름들
+    aliases: tuple[str, ...] = field(default_factory=tuple)
+    # 새 코드로 K-apt 단지 목록이 비어 있을 때만 대신 조회할 옛 코드
+    legacy_codes: tuple[str, ...] = field(default_factory=tuple)
 
     def accepts_umd(self, umd_name: str) -> bool:
         if not self.umd_filter:
@@ -37,14 +45,32 @@ class Region:
         name = (umd_name or "").strip()
         return any(name.startswith(prefix) for prefix in self.umd_filter)
 
+    def accepts_hdong(self, hdong_name: str) -> bool:
+        if not self.hdong_filter:
+            return True
+        name = (hdong_name or "").strip()
+        return any(name.startswith(prefix) for prefix in self.hdong_filter)
+
+    @property
+    def names(self) -> tuple[str, ...]:
+        return (self.name, *self.aliases)
+
 
 REGIONS: tuple[Region, ...] = (
     Region("11440", "마포구"),
     Region("11410", "서대문구"),
     Region("11500", "강서구", ("염창동",)),
-    Region("11560", "영등포구", ("양평동",)),
+    # 양평동(1~6가), 당산역 인근 당산동(1~6가), 문래역 인근 문래동(1~6가)
+    Region("11560", "영등포구", ("양평동", "당산동", "문래동")),
     Region("11590", "동작구"),
+    # 인천 검단구 아라동(행정동 아라1동·아라2동). 법정동으로는 원당동·당하동의 일부라서,
+    # 두 법정동의 단지를 받은 뒤 좌표가 아라동 안에 있는 단지만 남긴다.
+    # 검단구는 2026-07-01 서구(28260)에서 분리됐다. 국토부 실거래는 과거 거래도 새 코드(28290)로 준다.
+    Region("28290", "검단구", ("원당동", "당하동"), sido="인천", hdong_filter=("아라",),
+           aliases=("서구", "서해구"), legacy_codes=("28260",)),
 )
+
+REGION_BY_CODE = {r.code: r for r in REGIONS}
 
 # 세대수 기준 (이상)
 MIN_HOUSEHOLDS = int(os.environ.get("MIN_HOUSEHOLDS", "300"))
@@ -103,6 +129,7 @@ KAPT_BASIS_URL = os.environ.get(
 )
 KAKAO_ADDRESS_URL = "https://dapi.kakao.com/v2/local/search/address.json"
 KAKAO_KEYWORD_URL = "https://dapi.kakao.com/v2/local/search/keyword.json"
+KAKAO_COORD2REGION_URL = "https://dapi.kakao.com/v2/local/geo/coord2regioncode.json"
 
 PAGE_SIZE = 1000
 REQUEST_TIMEOUT = 40
