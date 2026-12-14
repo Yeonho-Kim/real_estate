@@ -198,7 +198,8 @@ REQUEST_TIMEOUT = 40
 CONNECT_TIMEOUT = 10
 # 카카오 호출이 이만큼 연달아 실패하면 이번 실행에서는 카카오 조회를 멈춘다 (서버 장애 때 실행이 한없이 길어지지 않게).
 KAKAO_MAX_CONSECUTIVE_FAILURES = 3
-REQUEST_RETRIES = 3
+REQUEST_RETRIES = 6  # data.go.kr가 연결을 끊는 일이 잦아 넉넉히 둔다
+REQUEST_BACKOFF_MAX = 60  # 재시도 대기 상한(초)
 REQUEST_SLEEP = 0.2  # 호출 사이 대기(초)
 # 단지 기본정보 동시 조회 수. K-apt 서버는 동시 요청에 약해 4개만 보내도 시간 초과가 났다. 1(순차)을 유지한다.
 BASIC_WORKERS = int(os.environ.get("BASIC_WORKERS", "1"))

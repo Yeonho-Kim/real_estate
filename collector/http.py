@@ -41,7 +41,9 @@ def get(url: str, params: dict, headers: dict | None = None) -> requests.Respons
             return resp
         except (requests.RequestException, ApiError) as exc:  # noqa: PERF203
             last_error = redact(exc)
-            wait = 2 ** attempt
+            if attempt == config.REQUEST_RETRIES:
+                break
+            wait = min(config.REQUEST_BACKOFF_MAX, 5 * 2 ** (attempt - 1))  # 5, 10, 20, 40, 60초
             log.warning("요청 실패 (%s/%s) %s -> %s초 뒤 재시도", attempt, config.REQUEST_RETRIES, last_error, wait)
             time.sleep(wait)
     raise ApiError(f"재시도 후에도 실패: {url} {last_error}")
