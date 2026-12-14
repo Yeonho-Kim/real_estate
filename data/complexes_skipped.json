@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-14T08:41:57+09:00",
- "note": "단지 마스터에서 제외한 단지. reason: households=세대수 미달, rental=임대 단지, mixed_use=주상복합, umd=대상 법정동이 아님, hdong=대상 행정동이 아님(예: 원당동이지만 아라동 밖), no_basic=기본정보 없음, not_fetched=일일 한도 초과로 아직 확인 못함(다음 실행에서 이어서 받음)",
+ "generated_at": "2026-12-14T09:25:45+09:00",
+ "note": "단지 마스터에서 제외한 단지. reason: households=세대수 미달, rental=임대 단지, mixed_use=주상복합, umd=대상 법정동이 아님, hdong=대상 행정동이 아님(예: 원당동이지만 아라동 밖), far=역 반경 밖(station_dists 는 역까지 직선거리 m), no_basic=기본정보 없음, not_fetched=일일 한도 초과로 아직 확인 못함(다음 실행에서 이어서 받음)",
  "min_households": 300,
  "exclude_sale_types": [
   "임대"
@@ -9,6 +9,774 @@
   "주상복합"
  ],
  "items": [
+  {
+   "kapt_code": "A15701007",
+   "name": "강서힐스테이트아파트",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 2603,
+   "ho_count": 2603,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1343
+   },
+   "address": "서울특별시 강서구 화곡동 1025-33 강서힐스테이트아파트",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15701003",
+   "name": "우장산아이파크이편한세상",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 2517,
+   "ho_count": 2517,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1029
+   },
+   "address": "서울특별시 강서구 화곡동 1159 우장산아이파크이편한세상",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15792602",
+   "name": "화곡푸르지오",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 2176,
+   "ho_count": 2176,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1658
+   },
+   "address": "서울특별시 강서구 화곡동 1091 화곡푸르지오",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15703204",
+   "name": "등촌IPARK",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 1653,
+   "ho_count": 1653,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 2574
+   },
+   "address": "서울특별시 강서구 등촌동 715 등촌IPARK",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15780605",
+   "name": "가양2단지",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 1624,
+   "ho_count": 1624,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1546
+   },
+   "address": "서울특별시 강서구 가양동 1461 가양2단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15780704",
+   "name": "가양3단지(강변)",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 1556,
+   "ho_count": 1556,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1740
+   },
+   "address": "서울특별시 강서구 가양동 1475 가양3단지(강변)",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A10024426",
+   "name": "마곡엠밸리9단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 1529,
+   "ho_count": 1529,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1715
+   },
+   "address": "서울특별시 강서구 마곡동 744 마곡엠밸리9단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15780905",
+   "name": "가양6단지",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 1476,
+   "ho_count": 1476,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1966
+   },
+   "address": "서울특별시 강서구 가양동 1485 가양6단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15721006",
+   "name": "마곡엠밸리6단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 1466,
+   "ho_count": 1466,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1780
+   },
+   "address": "서울특별시 강서구 마곡동 6 마곡엠밸리6단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15721010",
+   "name": "마곡엠밸리14단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 1270,
+   "ho_count": 1270,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1158
+   },
+   "address": "서울특별시 강서구 마곡동 14 마곡엠밸리14단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A10026879",
+   "name": "마곡13단지 힐스테이트마스터 아파트",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 1194,
+   "ho_count": 1194,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1762
+   },
+   "address": "서울특별시 강서구 마곡동 748 마곡13단지 힐스테이트마스터 아파트",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15781003",
+   "name": "가양9-2",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 1005,
+   "ho_count": 1005,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 2274
+   },
+   "address": "서울특별시 강서구 가양동 1490 가양9-2",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15721007",
+   "name": "마곡엠밸리7단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 1004,
+   "ho_count": 1004,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1447
+   },
+   "address": "서울특별시 강서구 마곡동 743-4 마곡엠밸리7단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15780604",
+   "name": "한강타운아파트",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 990,
+   "ho_count": 990,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1551
+   },
+   "address": "서울특별시 강서구 가양동 1460 한강타운아파트",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15728007",
+   "name": "마곡수명산파크5단지",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 948,
+   "ho_count": 948,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1252
+   },
+   "address": "서울특별시 강서구 내발산동 749 마곡수명산파크5단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15728006",
+   "name": "마곡수명산파크4단지",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 919,
+   "ho_count": 919,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1514
+   },
+   "address": "서울특별시 강서구 내발산동 753 마곡수명산파크4단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15720001",
+   "name": "강서한강자이",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 790,
+   "ho_count": 790,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1299
+   },
+   "address": "서울특별시 강서구 가양동 1500 강서한강자이",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15780603",
+   "name": "가양동신대아",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 660,
+   "ho_count": 660,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1580
+   },
+   "address": "서울특별시 강서구 가양동 1459 가양동신대아",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15728005",
+   "name": "마곡수명산파크7단지",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 643,
+   "ho_count": 643,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1755
+   },
+   "address": "서울특별시 강서구 내발산동 756 마곡수명산파크7단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15780401",
+   "name": "가양강나루현대",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 642,
+   "ho_count": 642,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1711
+   },
+   "address": "서울특별시 강서구 가양동 448-1 가양강나루현대",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15728004",
+   "name": "마곡수명산파크2단지",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 629,
+   "ho_count": 629,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1019
+   },
+   "address": "서울특별시 강서구 내발산동 741 마곡수명산파크2단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15770801",
+   "name": "화곡초록",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 626,
+   "ho_count": 625,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1489
+   },
+   "address": "서울특별시 강서구 화곡동 1139 화곡초록",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A10027687",
+   "name": "마곡힐스테이트",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 603,
+   "ho_count": 603,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1860
+   },
+   "address": "서울특별시 강서구 마곡동 725-1 마곡힐스테이트",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A10019964",
+   "name": "마곡엠밸리17단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 577,
+   "ho_count": 577,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1793
+   },
+   "address": "서울특별시 강서구 마곡동 730-82 마곡엠밸리17단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A10023515",
+   "name": "우장산숲 아이파크",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 576,
+   "ho_count": 576,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1545
+   },
+   "address": "서울특별시 강서구 화곡동 1027-50 우장산숲 아이파크",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15703306",
+   "name": "등촌주공10단지",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 566,
+   "ho_count": 566,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1023
+   },
+   "address": "서울특별시 강서구 등촌동 702 등촌주공10단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A10027452",
+   "name": "마곡엠밸리10단지 아파트",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 550,
+   "ho_count": 550,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1655
+   },
+   "address": "서울특별시 강서구 마곡동 747 마곡엠밸리10단지 아파트",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A10019837",
+   "name": "힐스테이트 등촌역 아파트",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 543,
+   "ho_count": 543,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 2199
+   },
+   "address": "서울특별시 강서구 등촌동 366-24 힐스테이트 등촌역 아파트",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15780703",
+   "name": "가양대림경동",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 540,
+   "ho_count": 540,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1670
+   },
+   "address": "서울특별시 강서구 가양동 1474 가양대림경동",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A10027433",
+   "name": "마곡엠밸리8단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 531,
+   "ho_count": 531,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1668
+   },
+   "address": "서울특별시 강서구 마곡동 741 마곡엠밸리8단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A10022928",
+   "name": "강서금호어울림퍼스티어",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 523,
+   "ho_count": 523,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1459
+   },
+   "address": "서울특별시 강서구 화곡동 980-19 강서금호어울림퍼스티어",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15728003",
+   "name": "마곡수명산파크3단지",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 518,
+   "ho_count": 518,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1305
+   },
+   "address": "서울특별시 강서구 내발산동 751 마곡수명산파크3단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15721005",
+   "name": "마곡벽산",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 479,
+   "ho_count": 479,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1897
+   },
+   "address": "서울특별시 강서구 마곡동 429 마곡벽산",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15788203",
+   "name": "화곡중앙하이츠",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 473,
+   "ho_count": 473,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 2607
+   },
+   "address": "서울특별시 강서구 화곡동 351-89 화곡중앙하이츠",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15703301",
+   "name": "등촌8단지주공아파트",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 445,
+   "ho_count": 445,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1243
+   },
+   "address": "서울특별시 강서구 등촌동 707 등촌8단지주공아파트",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15722010",
+   "name": "마곡엠밸리5단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 442,
+   "ho_count": 439,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1927
+   },
+   "address": "서울특별시 강서구 마곡동 740 마곡엠밸리5단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15784008",
+   "name": "등촌서광",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 430,
+   "ho_count": 430,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1716
+   },
+   "address": "서울특별시 강서구 등촌동 638 등촌서광",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15721008",
+   "name": "마곡엠밸리4단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 420,
+   "ho_count": 420,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1667
+   },
+   "address": "서울특별시 강서구 마곡동 4 마곡엠밸리4단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15788302",
+   "name": "화곡대림아파트",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 416,
+   "ho_count": 416,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 2784
+   },
+   "address": "서울특별시 강서구 화곡동 361-1 화곡대림아파트",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15780002",
+   "name": "가양우성",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 414,
+   "ho_count": 414,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1504
+   },
+   "address": "서울특별시 강서구 가양동 14-3 가양우성",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15721009",
+   "name": "마곡엠밸리2단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 408,
+   "ho_count": 409,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1829
+   },
+   "address": "서울특별시 강서구 마곡동 2 마곡엠밸리2단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15728002",
+   "name": "마곡수명산파크6단지",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 399,
+   "ho_count": 399,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1405
+   },
+   "address": "서울특별시 강서구 내발산동 759 마곡수명산파크6단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A10027403",
+   "name": "마곡엠밸리12단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 363,
+   "ho_count": 363,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1301
+   },
+   "address": "서울특별시 강서구 마곡동 746-1 마곡엠밸리12단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15780602",
+   "name": "가양한보구암",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 359,
+   "ho_count": 359,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1441
+   },
+   "address": "서울특별시 강서구 가양동 1495 가양한보구암",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A10027371",
+   "name": "마곡엠밸리11단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 347,
+   "ho_count": 347,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1479
+   },
+   "address": "서울특별시 강서구 마곡동 746 마곡엠밸리11단지",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15783907",
+   "name": "한사랑2차삼성아파트(등촌동)",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 339,
+   "ho_count": 339,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 2373
+   },
+   "address": "서울특별시 강서구 등촌동 634-2 한사랑2차삼성아파트(등촌동)",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15783806",
+   "name": "등촌라인",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 317,
+   "ho_count": 317,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1636
+   },
+   "address": "서울특별시 강서구 등촌동 628-15 등촌라인",
+   "reason": "far"
+  },
+  {
+   "kapt_code": "A15721011",
+   "name": "마곡엠밸리3단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 315,
+   "ho_count": 316,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "hdong": null,
+   "station_dists": {
+    "발산역": 1929
+   },
+   "address": "서울특별시 강서구 마곡동 736 마곡엠밸리3단지",
+   "reason": "far"
+  },
   {
    "kapt_code": "A40431010",
    "name": "원당풍림아이원아파트",
@@ -242,6 +1010,18 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A10024768",
+   "name": "아임2030(청년주택)",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 285,
+   "ho_count": 285,
+   "sale_type": "임대",
+   "apt_type": "주상복합",
+   "address": "서울특별시 강서구 등촌동 648-5 아임2030(청년주택)",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A15704015",
    "name": "염창롯데캐슬",
    "sgg_name": "강서구",
@@ -278,6 +1058,18 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A15721004",
+   "name": "마곡한솔솔파크",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 258,
+   "ho_count": 258,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 마곡동 716 마곡한솔솔파크",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A15786312",
    "name": "염창극동상록수",
    "sgg_name": "강서구",
@@ -290,6 +1082,30 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A15721003",
+   "name": "마곡신안",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 253,
+   "ho_count": 253,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 마곡동 422 마곡신안",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10023934",
+   "name": "엘크루발산아파트",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 252,
+   "ho_count": 254,
+   "sale_type": "임대",
+   "apt_type": "주상복합",
+   "address": "서울특별시 강서구 등촌동 671-1 엘크루발산아파트",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A15786111",
    "name": "염창극동",
    "sgg_name": "강서구",
@@ -300,6 +1116,102 @@
    "reason": "households",
    "sale_type": "",
    "apt_type": ""
+  },
+  {
+   "kapt_code": "A15783905",
+   "name": "등촌삼성한사랑",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 244,
+   "ho_count": 244,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 632-4 등촌삼성한사랑",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15703002",
+   "name": "등촌대동황토방",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 241,
+   "ho_count": 241,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 631-9 등촌대동황토방",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15722009",
+   "name": "마곡엠밸리1단지",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 237,
+   "ho_count": 237,
+   "sale_type": "혼합",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 마곡동 734 마곡엠밸리1단지",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15788901",
+   "name": "화곡미성",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 228,
+   "ho_count": 228,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 화곡동 409-248 화곡미성",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15791001",
+   "name": "화곡유림노르웨이숲",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 225,
+   "ho_count": 225,
+   "sale_type": "분양",
+   "apt_type": "주상복합",
+   "address": "서울특별시 강서구 화곡동 919-1 화곡유림노르웨이숲",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15783703",
+   "name": "등촌대림e편한세상",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 222,
+   "ho_count": 222,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 561-1 등촌대림e편한세상",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15784402",
+   "name": "등촌태진아름",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 221,
+   "ho_count": 221,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 676 등촌태진아름",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10023543",
+   "name": "가양역두산위브아파트",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 220,
+   "ho_count": 220,
+   "sale_type": "분양",
+   "apt_type": "주상복합",
+   "address": "서울특별시 강서구 등촌동 726 가양역두산위브아파트",
+   "reason": "households"
   },
   {
    "kapt_code": "A15786510",
@@ -338,6 +1250,30 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A15701601",
+   "name": "우장산롯데3차",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 206,
+   "ho_count": 206,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 화곡동 1148 우장산롯데3차",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15701002",
+   "name": "우장산에스케이뷰",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 203,
+   "ho_count": 203,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 화곡동 1158 우장산에스케이뷰",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A15704007",
    "name": "염창1차보람더하임아파트",
    "sgg_name": "강서구",
@@ -348,6 +1284,42 @@
    "reason": "households",
    "sale_type": "",
    "apt_type": ""
+  },
+  {
+   "kapt_code": "A10019816",
+   "name": "마곡이음스테이(도전숙)",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 201,
+   "ho_count": 201,
+   "sale_type": "임대",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 마곡동 727-1325 마곡이음스테이(도전숙)",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15703001",
+   "name": "코오롱하늘채아파트",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 200,
+   "ho_count": 200,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 714 코오롱하늘채아파트",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15703005",
+   "name": "등촌대동황토방2차아파트",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 196,
+   "ho_count": 196,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 713 등촌대동황토방2차아파트",
+   "reason": "households"
   },
   {
    "kapt_code": "A15704006",
@@ -362,6 +1334,66 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A15779704",
+   "name": "길성그랑프리텔1차",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 194,
+   "ho_count": 194,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 내발산동 730 길성그랑프리텔1차",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15784003",
+   "name": "등촌코오롱오투빌1차",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 191,
+   "ho_count": 191,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 642 등촌코오롱오투빌1차",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15701004",
+   "name": "우장산한화꿈에그린",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 187,
+   "ho_count": 187,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 화곡동 1151 우장산한화꿈에그린",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15770101",
+   "name": "화곡2차보람",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 187,
+   "ho_count": 187,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 화곡동 1149 화곡2차보람",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15783902",
+   "name": "등촌태영",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 186,
+   "ho_count": 186,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 632-2 등촌태영",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A15786405",
    "name": "염창우성2차",
    "sgg_name": "강서구",
@@ -374,6 +1406,18 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A15721001",
+   "name": "마곡금호어울림",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 180,
+   "ho_count": 180,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 마곡동 717 마곡금호어울림",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A15786104",
    "name": "삼성하나로",
    "sgg_name": "강서구",
@@ -384,6 +1428,42 @@
    "reason": "households",
    "sale_type": "",
    "apt_type": ""
+  },
+  {
+   "kapt_code": "A15720101",
+   "name": "가양일신건영휴먼빌",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 177,
+   "ho_count": 177,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 가양동 1496 가양일신건영휴먼빌",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15784201",
+   "name": "등촌현대1차(한마음)",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 170,
+   "ho_count": 170,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 655-27 등촌현대1차(한마음)",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15783701",
+   "name": "등촌임광",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 168,
+   "ho_count": 168,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 562-5 등촌임광",
+   "reason": "households"
   },
   {
    "kapt_code": "A15704003",
@@ -410,6 +1490,18 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A15780701",
+   "name": "가양중앙하이츠",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 164,
+   "ho_count": 164,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 가양동 1467 가양중앙하이츠",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A15776001",
    "name": "염창강변월드메르디앙",
    "sgg_name": "강서구",
@@ -434,6 +1526,42 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A15782501",
+   "name": "강서월드메르디앙",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 160,
+   "ho_count": 160,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 내발산동 659-1 강서월드메르디앙",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15770102",
+   "name": "그랜드아이파크",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 159,
+   "ho_count": 159,
+   "sale_type": "분양",
+   "apt_type": "주상복합",
+   "address": "서울특별시 강서구 화곡동 1095 그랜드아이파크",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15728010",
+   "name": "우장산롯데2차",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 157,
+   "ho_count": 157,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 내발산동 729 우장산롯데2차",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A10027541",
    "name": "강서쌍용예가아파트",
    "sgg_name": "강서구",
@@ -444,6 +1572,54 @@
    "reason": "households",
    "sale_type": "",
    "apt_type": ""
+  },
+  {
+   "kapt_code": "A10024391",
+   "name": "태영방송인아파트",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 148,
+   "ho_count": 148,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 화곡동 1140 태영방송인아파트",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10021139",
+   "name": "등촌월드메르디앙",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 145,
+   "ho_count": 145,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 711- 등촌월드메르디앙",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10021562",
+   "name": "강서한강월드메르디앙아파트",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 144,
+   "ho_count": 144,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 가양동 1462- 강서한강월드메르디앙아파트",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10021574",
+   "name": "마곡나루경남아파트",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 140,
+   "ho_count": 140,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 마곡동 1577- 마곡나루경남아파트",
+   "reason": "households"
   },
   {
    "kapt_code": "A10021935",
@@ -458,6 +1634,30 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A10022019",
+   "name": "화곡더리브스카이",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 140,
+   "ho_count": 140,
+   "sale_type": "분양",
+   "apt_type": "주상복합",
+   "address": "서울특별시 강서구 화곡동 1175- 화곡더리브스카이",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10021511",
+   "name": "가양우방아파트",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 137,
+   "ho_count": 137,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 가양동 448-9 가양우방아파트",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A10024353",
    "name": "염창현대아이파크아파트",
    "sgg_name": "강서구",
@@ -468,6 +1668,18 @@
    "reason": "households",
    "sale_type": "",
    "apt_type": ""
+  },
+  {
+   "kapt_code": "A10023075",
+   "name": "지와인 아파트",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 136,
+   "ho_count": 136,
+   "sale_type": "분양",
+   "apt_type": "",
+   "address": "서울특별시 강서구 등촌동 633-12 지와인 아파트",
+   "reason": "households"
   },
   {
    "kapt_code": "A10022537",
@@ -482,6 +1694,18 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A15772901",
+   "name": "등촌우성101동",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 134,
+   "ho_count": 134,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 630-11 등촌우성101동",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A10022108",
    "name": "염창동강변코아루아파트",
    "sgg_name": "강서구",
@@ -492,6 +1716,18 @@
    "reason": "households",
    "sale_type": "",
    "apt_type": ""
+  },
+  {
+   "kapt_code": "A10020494",
+   "name": "웰라이빌주상복합관리단",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 130,
+   "ho_count": 130,
+   "sale_type": "분양",
+   "apt_type": "주상복합",
+   "address": "서울특별시 강서구 화곡동 927-1 웰라이빌주상복합관리단",
+   "reason": "households"
   },
   {
    "kapt_code": "A15776004",
@@ -506,6 +1742,30 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A10021529",
+   "name": "비원빌라",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 126,
+   "ho_count": 126,
+   "sale_type": "분양",
+   "apt_type": "연립주택",
+   "address": "서울특별시 강서구 화곡동 1130-7 비원빌라",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10019905",
+   "name": "등촌파밀리에더클래식",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 124,
+   "ho_count": 124,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 722 등촌파밀리에더클래식",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A10022042",
    "name": "염창대림아파트",
    "sgg_name": "강서구",
@@ -516,6 +1776,30 @@
    "reason": "households",
    "sale_type": "",
    "apt_type": ""
+  },
+  {
+   "kapt_code": "A10025616",
+   "name": "가양보람아파트",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 120,
+   "ho_count": 120,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 가양동 1497 가양보람아파트",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10021698",
+   "name": "마곡수명산파크8단지",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 115,
+   "ho_count": 115,
+   "sale_type": "분양",
+   "apt_type": "연립주택",
+   "address": "서울특별시 강서구 내발산동 745- 마곡수명산파크8단지",
+   "reason": "households"
   },
   {
    "kapt_code": "A10025049",
@@ -530,6 +1814,54 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A10024367",
+   "name": "가양동 강나루 2차현대아파트",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 114,
+   "ho_count": 114,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 가양동 448 가양동 강나루 2차현대아파트",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15722011",
+   "name": "마곡길훈",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 112,
+   "ho_count": 112,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 마곡동 1565 마곡길훈",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10021290",
+   "name": "희훈리치파크아파트",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 111,
+   "ho_count": 111,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 화곡동 1011-6 희훈리치파크아파트",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15772902",
+   "name": "등촌우성102동",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 110,
+   "ho_count": 110,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 630-3 등촌우성102동",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A10021770",
    "name": "염창현대2차아파트",
    "sgg_name": "강서구",
@@ -540,6 +1872,18 @@
    "reason": "households",
    "sale_type": "",
    "apt_type": ""
+  },
+  {
+   "kapt_code": "A10022348",
+   "name": "등촌동코오롱오투빌2차아파트",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 105,
+   "ho_count": 105,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 712- 등촌동코오롱오투빌2차아파트",
+   "reason": "households"
   },
   {
    "kapt_code": "A15776003",
@@ -554,6 +1898,102 @@
    "apt_type": ""
   },
   {
+   "kapt_code": "A10021232",
+   "name": "화곡 1동 복지아파트",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 104,
+   "ho_count": 104,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 화곡동 354-54 화곡 1동 복지아파트",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15728013",
+   "name": "우장산롯데1차",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 102,
+   "ho_count": 102,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 내발산동 728 우장산롯데1차",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10022233",
+   "name": "등촌2차보람아파트",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 101,
+   "ho_count": 101,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 640- 등촌2차보람아파트",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15701006",
+   "name": "명지해드는터",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 91,
+   "ho_count": 91,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 화곡동 473-4 명지해드는터",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10025703",
+   "name": "삼형그레이스빌아파트",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 87,
+   "ho_count": 87,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 564-7 삼형그레이스빌아파트",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10020646",
+   "name": "우장산동문디이스트아파트",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 87,
+   "ho_count": 87,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 내발산동 765- 우장산동문디이스트아파트",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A15728014",
+   "name": "수산오성",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 85,
+   "ho_count": 0,
+   "sale_type": "",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 내발산동 721-3 수산오성",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10025201",
+   "name": "서광 프리메라",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 75,
+   "ho_count": 75,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 화곡동 981-1 서광 프리메라",
+   "reason": "households"
+  },
+  {
    "kapt_code": "A15776002",
    "name": "태진드림피아",
    "sgg_name": "강서구",
@@ -564,6 +2004,54 @@
    "reason": "households",
    "sale_type": "",
    "apt_type": ""
+  },
+  {
+   "kapt_code": "A15701005",
+   "name": "우장산휴먼빌",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 62,
+   "ho_count": 0,
+   "sale_type": "",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 화곡동 1156 우장산휴먼빌",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10020082",
+   "name": "타워힐아파트",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 51,
+   "ho_count": 51,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 내발산동 661-2 타워힐아파트",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10020155",
+   "name": "강서뉴타워아파트",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 0,
+   "ho_count": 0,
+   "sale_type": "분양",
+   "apt_type": "주상복합",
+   "address": "서울특별시 강서구 화곡동 1071-19 강서뉴타워아파트",
+   "reason": "households"
+  },
+  {
+   "kapt_code": "A10019860",
+   "name": "마곡경남아너스빌아파트",
+   "sgg_name": "강서구",
+   "umd": "마곡동",
+   "households": 0,
+   "ho_count": 0,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 마곡동 1513 마곡경남아너스빌아파트",
+   "reason": "households"
   },
   {
    "kapt_code": "A40431001",
@@ -3446,6 +4934,138 @@
    "reason": "mixed_use"
   },
   {
+   "kapt_code": "A15780806",
+   "name": "가양5단지",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 2412,
+   "ho_count": 2411,
+   "sale_type": "임대",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 가양동 1481 가양5단지",
+   "reason": "rental"
+  },
+  {
+   "kapt_code": "A15780705",
+   "name": "가양4단지",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 1998,
+   "ho_count": 1998,
+   "sale_type": "임대",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 가양동 1478 가양4단지",
+   "reason": "rental"
+  },
+  {
+   "kapt_code": "A15774708",
+   "name": "가양7단지",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 1998,
+   "ho_count": 1998,
+   "sale_type": "임대",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 가양동 1486 가양7단지",
+   "reason": "rental"
+  },
+  {
+   "kapt_code": "A15703313",
+   "name": "등촌주공1단지",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 1670,
+   "ho_count": 1670,
+   "sale_type": "임대",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 687 등촌주공1단지",
+   "reason": "rental"
+  },
+  {
+   "kapt_code": "A15776414",
+   "name": "등촌주공4단지",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 1575,
+   "ho_count": 1575,
+   "sale_type": "임대",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 690 등촌주공4단지",
+   "reason": "rental"
+  },
+  {
+   "kapt_code": "A15776916",
+   "name": "등촌주공9단지",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 1445,
+   "ho_count": 1445,
+   "sale_type": "임대",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 704 등촌주공9단지",
+   "reason": "rental"
+  },
+  {
+   "kapt_code": "A15776715",
+   "name": "등촌주공7단지",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 1146,
+   "ho_count": 1156,
+   "sale_type": "임대",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 707 등촌주공7단지",
+   "reason": "rental"
+  },
+  {
+   "kapt_code": "A15780904",
+   "name": "가양도시개발공사8단지(임대)",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 1110,
+   "ho_count": 1110,
+   "sale_type": "임대",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 가양동 1482 가양도시개발공사8단지(임대)",
+   "reason": "rental"
+  },
+  {
+   "kapt_code": "A15781002",
+   "name": "가양9-1",
+   "sgg_name": "강서구",
+   "umd": "가양동",
+   "households": 914,
+   "ho_count": 914,
+   "sale_type": "임대",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 가양동 1489 가양9-1",
+   "reason": "rental"
+  },
+  {
+   "kapt_code": "A10020618",
+   "name": "센터스퀘어 발산",
+   "sgg_name": "강서구",
+   "umd": "내발산동",
+   "households": 716,
+   "ho_count": 716,
+   "sale_type": "임대",
+   "apt_type": "주상복합",
+   "address": "서울특별시 강서구 내발산동 767- 센터스퀘어 발산",
+   "reason": "rental"
+  },
+  {
+   "kapt_code": "A15776617",
+   "name": "등촌주공6단지",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 559,
+   "ho_count": 559,
+   "sale_type": "임대",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 705 등촌주공6단지",
+   "reason": "rental"
+  },
+  {
    "kapt_code": "A10024436",
    "name": "센터스퀘어등촌",
    "sgg_name": "강서구",
@@ -3456,6 +5076,30 @@
    "address": "서울특별시 강서구 염창동 274-17 센터스퀘어등촌",
    "reason": "rental",
    "apt_type": ""
+  },
+  {
+   "kapt_code": "A10024145",
+   "name": "우장산역 해링턴타워",
+   "sgg_name": "강서구",
+   "umd": "화곡동",
+   "households": 429,
+   "ho_count": 429,
+   "sale_type": "임대",
+   "apt_type": "주상복합",
+   "address": "서울특별시 강서구 화곡동 1170 우장산역 해링턴타워",
+   "reason": "rental"
+  },
+  {
+   "kapt_code": "A15703318",
+   "name": "등촌주공11단지",
+   "sgg_name": "강서구",
+   "umd": "등촌동",
+   "households": 350,
+   "ho_count": 350,
+   "sale_type": "임대",
+   "apt_type": "아파트",
+   "address": "서울특별시 강서구 등촌동 705-6 등촌주공11단지",
+   "reason": "rental"
   },
   {
    "kapt_code": "A10024161",
@@ -3866,270 +5510,6 @@
    "reason": "rental"
   },
   {
-   "kapt_code": "A15780605",
-   "name": "가양2단지",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15780704",
-   "name": "가양3단지(강변)",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15780705",
-   "name": "가양4단지",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15780806",
-   "name": "가양5단지",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15780905",
-   "name": "가양6단지",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15774708",
-   "name": "가양7단지",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15781002",
-   "name": "가양9-1",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15781003",
-   "name": "가양9-2",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15780401",
-   "name": "가양강나루현대",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15780703",
-   "name": "가양대림경동",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15780904",
-   "name": "가양도시개발공사8단지(임대)",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10024367",
-   "name": "가양동 강나루 2차현대아파트",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15780603",
-   "name": "가양동신대아",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10025616",
-   "name": "가양보람아파트",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10023543",
-   "name": "가양역두산위브아파트",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10021511",
-   "name": "가양우방아파트",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15780002",
-   "name": "가양우성",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15720101",
-   "name": "가양일신건영휴먼빌",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15780701",
-   "name": "가양중앙하이츠",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15780602",
-   "name": "가양한보구암",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10022928",
-   "name": "강서금호어울림퍼스티어",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10020155",
-   "name": "강서뉴타워아파트",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
    "kapt_code": "A10021866",
    "name": "강서센트레빌3차",
    "sgg_name": "강서구",
@@ -4154,82 +5534,10 @@
    "reason": "umd"
   },
   {
-   "kapt_code": "A15782501",
-   "name": "강서월드메르디앙",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10021562",
-   "name": "강서한강월드메르디앙아파트",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15720001",
-   "name": "강서한강자이",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15701007",
-   "name": "강서힐스테이트아파트",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
    "kapt_code": "A15722102",
    "name": "개화산동부센트레빌",
    "sgg_name": "강서구",
    "umd": "방화동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15770102",
-   "name": "그랜드아이파크",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15779704",
-   "name": "길성그랑프리텔1차",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
    "households": null,
    "ho_count": null,
    "sale_type": "",
@@ -4250,478 +5558,10 @@
    "reason": "umd"
   },
   {
-   "kapt_code": "A10022233",
-   "name": "등촌2차보람아파트",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703308",
-   "name": "등촌3단지주공아파트",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703301",
-   "name": "등촌8단지주공아파트",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703204",
-   "name": "등촌IPARK",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703002",
-   "name": "등촌대동황토방",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703005",
-   "name": "등촌대동황토방2차아파트",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15783703",
-   "name": "등촌대림e편한세상",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703307",
-   "name": "등촌대림아파트",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703302",
-   "name": "등촌동성",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10022348",
-   "name": "등촌동코오롱오투빌2차아파트",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15783806",
-   "name": "등촌라인",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703303",
-   "name": "등촌미주진로",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703004",
-   "name": "등촌부영",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15783905",
-   "name": "등촌삼성한사랑",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15784008",
-   "name": "등촌서광",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15772901",
-   "name": "등촌우성101동",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15772902",
-   "name": "등촌우성102동",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10021139",
-   "name": "등촌월드메르디앙",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15783701",
-   "name": "등촌임광",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703306",
-   "name": "등촌주공10단지",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703318",
-   "name": "등촌주공11단지",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703313",
-   "name": "등촌주공1단지",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703304",
-   "name": "등촌주공2단지",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15776414",
-   "name": "등촌주공4단지",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703309",
-   "name": "등촌주공5단지",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15776617",
-   "name": "등촌주공6단지",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15776715",
-   "name": "등촌주공7단지",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15776916",
-   "name": "등촌주공9단지",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15784003",
-   "name": "등촌코오롱오투빌1차",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15783902",
-   "name": "등촌태영",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15784402",
-   "name": "등촌태진아름",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10019905",
-   "name": "등촌파밀리에더클래식",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15784201",
-   "name": "등촌현대1차(한마음)",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
    "kapt_code": "A15722005",
    "name": "마곡 한진해모로",
    "sgg_name": "강서구",
    "umd": "방화동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10026879",
-   "name": "마곡13단지 힐스테이트마스터 아파트",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10019860",
-   "name": "마곡경남아너스빌아파트",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15721001",
-   "name": "마곡금호어울림",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15722011",
-   "name": "마곡길훈",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10021574",
-   "name": "마곡나루경남아파트",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15721005",
-   "name": "마곡벽산",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
    "households": null,
    "ho_count": null,
    "sale_type": "",
@@ -4790,114 +5630,6 @@
    "reason": "umd"
   },
   {
-   "kapt_code": "A15728008",
-   "name": "마곡수명산파크1단지",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15728004",
-   "name": "마곡수명산파크2단지",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15728003",
-   "name": "마곡수명산파크3단지",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15728006",
-   "name": "마곡수명산파크4단지",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15728007",
-   "name": "마곡수명산파크5단지",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15728002",
-   "name": "마곡수명산파크6단지",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15728005",
-   "name": "마곡수명산파크7단지",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10021698",
-   "name": "마곡수명산파크8단지",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15721003",
-   "name": "마곡신안",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
    "kapt_code": "A15722003",
    "name": "마곡신안네트빌(1단지)",
    "sgg_name": "강서구",
@@ -4910,202 +5642,10 @@
    "reason": "umd"
   },
   {
-   "kapt_code": "A10027452",
-   "name": "마곡엠밸리10단지 아파트",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10027371",
-   "name": "마곡엠밸리11단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10027403",
-   "name": "마곡엠밸리12단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15721010",
-   "name": "마곡엠밸리14단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15728011",
-   "name": "마곡엠밸리15단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10019964",
-   "name": "마곡엠밸리17단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15722009",
-   "name": "마곡엠밸리1단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15721009",
-   "name": "마곡엠밸리2단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15721011",
-   "name": "마곡엠밸리3단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15721008",
-   "name": "마곡엠밸리4단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15722010",
-   "name": "마곡엠밸리5단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15721006",
-   "name": "마곡엠밸리6단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15721007",
-   "name": "마곡엠밸리7단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10027433",
-   "name": "마곡엠밸리8단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10024426",
-   "name": "마곡엠밸리9단지",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
    "kapt_code": "A15722106",
    "name": "마곡우림필유아파트",
    "sgg_name": "강서구",
    "umd": "방화동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10019816",
-   "name": "마곡이음스테이(도전숙)",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
    "households": null,
    "ho_count": null,
    "sale_type": "",
@@ -5150,18 +5690,6 @@
    "reason": "umd"
   },
   {
-   "kapt_code": "A15721004",
-   "name": "마곡한솔솔파크",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
    "kapt_code": "A15785703",
    "name": "마곡한숲대림아파트",
    "sgg_name": "강서구",
@@ -5190,30 +5718,6 @@
    "name": "마곡현대아파트",
    "sgg_name": "강서구",
    "umd": "방화동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10027687",
-   "name": "마곡힐스테이트",
-   "sgg_name": "강서구",
-   "umd": "마곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15701006",
-   "name": "명지해드는터",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
    "households": null,
    "ho_count": null,
    "sale_type": "",
@@ -5462,66 +5966,6 @@
    "reason": "umd"
   },
   {
-   "kapt_code": "A10021529",
-   "name": "비원빌라",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10025703",
-   "name": "삼형그레이스빌아파트",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10025201",
-   "name": "서광 프리메라",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10020618",
-   "name": "센터스퀘어 발산",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15728014",
-   "name": "수산오성",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
    "kapt_code": "A10024505",
    "name": "신마곡 벽산 블루밍",
    "sgg_name": "강서구",
@@ -5534,262 +5978,10 @@
    "reason": "umd"
   },
   {
-   "kapt_code": "A10024768",
-   "name": "아임2030(청년주택)",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10023934",
-   "name": "엘크루발산아파트",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10020646",
-   "name": "우장산동문디이스트아파트",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15728013",
-   "name": "우장산롯데1차",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15728010",
-   "name": "우장산롯데2차",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15701601",
-   "name": "우장산롯데3차",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15701602",
-   "name": "우장산롯데캐슬",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10023515",
-   "name": "우장산숲 아이파크",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15701003",
-   "name": "우장산아이파크이편한세상",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15701002",
-   "name": "우장산에스케이뷰",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10024145",
-   "name": "우장산역 해링턴타워",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15701004",
-   "name": "우장산한화꿈에그린",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15701005",
-   "name": "우장산휴먼빌",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15728009",
-   "name": "우장산힐스테이트",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10020494",
-   "name": "웰라이빌주상복합관리단",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10023075",
-   "name": "지와인 아파트",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
    "kapt_code": "A15722304",
    "name": "치현마을동일스위트리버아파트",
    "sgg_name": "강서구",
    "umd": "방화동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15703001",
-   "name": "코오롱하늘채아파트",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10020082",
-   "name": "타워힐아파트",
-   "sgg_name": "강서구",
-   "umd": "내발산동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10024391",
-   "name": "태영방송인아파트",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15780604",
-   "name": "한강타운아파트",
-   "sgg_name": "강서구",
-   "umd": "가양동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15783907",
-   "name": "한사랑2차삼성아파트(등촌동)",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
    "households": null,
    "ho_count": null,
    "sale_type": "",
@@ -5814,138 +6006,6 @@
    "name": "홍익",
    "sgg_name": "강서구",
    "umd": "방화동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10021232",
-   "name": "화곡 1동 복지아파트",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15770101",
-   "name": "화곡2차보람",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15788302",
-   "name": "화곡대림아파트",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10022019",
-   "name": "화곡더리브스카이",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15788901",
-   "name": "화곡미성",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15791001",
-   "name": "화곡유림노르웨이숲",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15788203",
-   "name": "화곡중앙하이츠",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15770801",
-   "name": "화곡초록",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A15792602",
-   "name": "화곡푸르지오",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10021290",
-   "name": "희훈리치파크아파트",
-   "sgg_name": "강서구",
-   "umd": "화곡동",
-   "households": null,
-   "ho_count": null,
-   "sale_type": "",
-   "apt_type": "",
-   "address": "",
-   "reason": "umd"
-  },
-  {
-   "kapt_code": "A10019837",
-   "name": "힐스테이트 등촌역 아파트",
-   "sgg_name": "강서구",
-   "umd": "등촌동",
    "households": null,
    "ho_count": null,
    "sale_type": "",
