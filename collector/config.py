@@ -194,6 +194,10 @@ KAKAO_COORD2REGION_URL = "https://dapi.kakao.com/v2/local/geo/coord2regioncode.j
 
 PAGE_SIZE = 1000
 REQUEST_TIMEOUT = 40
+# 서버에 연결 자체가 안 될 때 기다리는 시간(초). 연결이 안 되면 오래 기다려도 소용없어 짧게 둔다.
+CONNECT_TIMEOUT = 10
+# 카카오 호출이 이만큼 연달아 실패하면 이번 실행에서는 카카오 조회를 멈춘다 (서버 장애 때 실행이 한없이 길어지지 않게).
+KAKAO_MAX_CONSECUTIVE_FAILURES = 3
 REQUEST_RETRIES = 3
 REQUEST_SLEEP = 0.2  # 호출 사이 대기(초)
 # 단지 기본정보 동시 조회 수. K-apt 서버는 동시 요청에 약해 4개만 보내도 시간 초과가 났다. 1(순차)을 유지한다.

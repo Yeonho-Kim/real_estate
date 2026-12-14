@@ -959,3 +959,70 @@ def test_station_filter_in_build_and_trade_scope(monkeypatch, tmp_data_dir):
     assert sorted(out["sales_by"]) == ["NEAR", "YC"]
     unmatched = {i["where"].split("|")[1] for i in json.loads(config.UNMATCHED_FILE.read_text())["items"]}
     assert unmatched == {"내발산동", "염창동"}                               # 화곡동·방화동 거래는 아예 보지 않는다
+
+
+def test_kakao_outage_does_not_abort_build(monkeypatch, tmp_data_dir):
+    """카카오 연결이 끊겨도 단지 마스터 생성이 멈추지 않는다. 실패한 단지는 다음 재생성에서 다시 시도한다.
+
+    실제로 발산역 지역을 추가하던 실행이 카카오 연결 시간 초과 한 번으로 통째로 실패했다.
+    """
+    from collector import build_complexes
+    from collector.http import ApiError
+    from collector.kapt_api import parse_basic
+
+    from .test_parsing import KAPT_BASIC_JSON
+
+    gangseo = config.REGION_BY_CODE["11500"]
+    monkeypatch.setattr(config, "REGIONS", (gangseo,))
+    listing = [{"kapt_code": c, "name": c, "as3": d} for c, d in (("YC", "염창동"), ("NEAR", "내발산동"), ("BAD", "등촌동"))]
+    monkeypatch.setattr(build_complexes, "fetch_list", lambda key, code: listing)
+    dong = {c["kapt_code"]: c["as3"] for c in listing}
+
+    def fake_basic(key, code):
+        data = json.loads(KAPT_BASIC_JSON)
+        data["response"]["body"]["item"].update(kaptCode=code, kaptName=code, kaptdaCnt=800, codeAptNm="아파트",
+                                                kaptAddr=f"서울특별시 강서구 {dong[code]} 10 단지", doroJuso="서울특별시 강서구 공항대로 1")
+        return parse_basic(json.dumps(data))
+
+    monkeypatch.setattr(build_complexes, "fetch_basic", fake_basic)
+    down = {"BAD"}
+
+    def flaky_geocode(key, rec):
+        if rec["kapt_code"] in down:
+            raise ApiError("재시도 후에도 실패: dapi.kakao.com connect timeout")
+        return (37.5560, 126.8376, "road")
+
+    monkeypatch.setattr(build_complexes, "geocode_complex", flaky_geocode)
+    monkeypatch.setattr(build_complexes, "find_kakao_place", lambda *a: None)
+    monkeypatch.setattr(build_complexes, "find_station", lambda *a: (37.5586, 126.8376))
+
+    result = build_complexes.build("KEY", "REST")                     # 예외 없이 끝나야 한다
+    assert sorted(c["kapt_code"] for c in result) == ["NEAR", "YC"]
+    skipped = {i["kapt_code"]: i["reason"] for i in json.loads(config.COMPLEXES_SKIPPED_FILE.read_text())["items"]}
+    assert skipped == {"BAD": "not_fetched"}                          # 범위 안인지 모르니 이번에는 보류
+
+    # 다음 재생성에서 다시 시도해 들어온다
+    down.clear()
+    result = build_complexes.build("KEY", "REST")
+    assert sorted(c["kapt_code"] for c in result) == ["BAD", "NEAR", "YC"]
+
+
+def test_kakao_guard_stops_after_repeated_failures(monkeypatch):
+    from collector.build_complexes import KakaoGuard
+    from collector.http import ApiError
+
+    guard, calls = KakaoGuard(), []
+
+    def fail():
+        calls.append(1)
+        raise ApiError("down")
+
+    assert guard.run(lambda: 5) == 5
+    for _ in range(config.KAKAO_MAX_CONSECUTIVE_FAILURES):
+        assert guard.run(fail) is None
+    assert guard.stopped and len(calls) == config.KAKAO_MAX_CONSECUTIVE_FAILURES
+    assert guard.run(fail) is None and len(calls) == config.KAKAO_MAX_CONSECUTIVE_FAILURES   # 멈춘 뒤에는 부르지 않는다
+    # 중간에 성공하면 연속 실패 수가 초기화된다
+    g2 = KakaoGuard()
+    g2.run(fail); g2.run(lambda: 1); g2.run(fail)
+    assert not g2.stopped and g2.errors == 2

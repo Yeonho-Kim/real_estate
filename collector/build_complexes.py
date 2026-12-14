@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from . import config
 from .geocode import GEO_VERSION, admin_dong, distance_m, find_kakao_place, find_station, geocode_complex
-from .http import QuotaExceeded
+from .http import ApiError, QuotaExceeded
 from .kapt_api import fetch_basic, fetch_list
 from .store import now_iso, read_json, write_json
 
@@ -186,8 +186,9 @@ def build(service_key: str, kakao_rest_key: str | None, geocode: bool = True, fu
     # 4) 좌표와 카카오맵 장소. 방식(GEO_VERSION)이 같고 이미 구한 단지는 건너뛴다.
     if geocode and kakao_rest_key:
         todo_geo = [r for r in result if full or r.get("lat") is None or r.get("geo_v") != GEO_VERSION]
+        kakao = KakaoGuard()
         for record in todo_geo:
-            locate(kakao_rest_key, record)
+            kakao.run(lambda: locate(kakao_rest_key, record), record["name"])
         sources = {}
         for r in result:
             sources[r.get("geo_source", "?")] = sources.get(r.get("geo_source", "?"), 0) + 1
@@ -203,13 +204,13 @@ def build(service_key: str, kakao_rest_key: str | None, geocode: bool = True, fu
                 kept.append(record)
                 continue
             if region.hdong_filter and not record.get("hdong"):
-                record["hdong"] = admin_dong(kakao_rest_key, record.get("lat"), record.get("lng"))
+                record["hdong"] = kakao.run(lambda: admin_dong(kakao_rest_key, record.get("lat"), record.get("lng")), record["name"])
             if region.stations and record.get("lat") is not None:
                 dists = {}
                 for st in region.stations:
                     key = f"{region.code}:{st.name}"
                     if key not in stations:
-                        found = find_station(kakao_rest_key, region.sido, region.names, st.name)
+                        found = kakao.run(lambda: find_station(kakao_rest_key, region.sido, region.names, st.name), st.name)
                         if found:
                             stations[key] = list(found)
                             log.info("%s 좌표: %s", st.name, found)
@@ -278,6 +279,36 @@ def remove_orphan_trades(valid_codes: set[str]) -> int:
             path.unlink()
             removed += 1
     return removed
+
+
+class KakaoGuard:
+    """카카오 호출을 감싸, 일시 오류가 실행 전체를 멈추지 않게 한다.
+
+    - 호출이 실패하면 경고만 남기고 None 을 돌려준다. 그 단지는 이번에 좌표·행정동·역 거리를 모르는 채로
+      남고(geo_v 를 적지 않음), 다음 "단지 마스터 다시 만들기"에서 다시 시도된다.
+    - 연달아 KAKAO_MAX_CONSECUTIVE_FAILURES 번 실패하면 서버 장애로 보고, 이번 실행의 남은 카카오 호출을 건너뛴다.
+    """
+
+    def __init__(self):
+        self.failures = 0
+        self.errors = 0
+        self.stopped = False
+
+    def run(self, fn, label: str = ""):
+        if self.stopped:
+            return None
+        try:
+            out = fn()
+        except ApiError as exc:
+            self.failures += 1
+            self.errors += 1
+            log.warning("카카오 조회 실패 (%s): %s", label, exc)
+            if self.failures >= config.KAKAO_MAX_CONSECUTIVE_FAILURES:
+                self.stopped = True
+                log.warning("카카오 조회가 %d번 연달아 실패해 이번 실행에서는 멈춥니다. 다음 실행에서 이어서 합니다.", self.failures)
+            return None
+        self.failures = 0
+        return out
 
 
 def locate(kakao_rest_key: str, record: dict) -> None:

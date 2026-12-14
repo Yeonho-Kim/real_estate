@@ -32,7 +32,7 @@ def get(url: str, params: dict, headers: dict | None = None) -> requests.Respons
     last_error = ""
     for attempt in range(1, config.REQUEST_RETRIES + 1):
         try:
-            resp = requests.get(url, params=params, headers=headers, timeout=config.REQUEST_TIMEOUT)
+            resp = requests.get(url, params=params, headers=headers, timeout=(config.CONNECT_TIMEOUT, config.REQUEST_TIMEOUT))
             if resp.status_code >= 500 or resp.status_code == 429:
                 raise ApiError(f"HTTP {resp.status_code}: {resp.text[:200]}")
             if "LIMITED_NUMBER_OF_SERVICE_REQUESTS_PER_SECOND" in resp.text[:600]:
