@@ -56,11 +56,14 @@ def _skip_record(record: dict, reason: str) -> dict:
 
 
 def exclusion_reason(households: int | None, sale_type: str, apt_type: str = "", name: str = "", code: str = "") -> str | None:
-    """세대수·분양형태·단지 분류로 제외할지 판단. 제외하지 않으면 None."""
-    if households is not None and households < config.MIN_HOUSEHOLDS:
-        return "households"
+    """세대수·분양형태·단지 분류로 제외할지 판단. 제외하지 않으면 None.
+
+    config.ALWAYS_INCLUDE 에 있는 단지는 이 기준들을 모두 건너뛴다 (대상 지역 기준은 따로 적용된다).
+    """
     if code and code in config.ALWAYS_INCLUDE:
         return None
+    if households is not None and households < config.MIN_HOUSEHOLDS:
+        return "households"
     if (sale_type or "") in config.EXCLUDE_SALE_TYPES:
         return "rental"
     # 분류가 주상복합이거나, 분류가 비어 있어도 이름에 적혀 있는 경우 (예: "동작상떼빌주상복합")

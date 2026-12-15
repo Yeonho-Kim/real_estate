@@ -213,6 +213,6 @@ scripts/build_site.sh && python -m http.server -d _site 8765   # http://localhos
 - 세대수·면적: 같은 파일의 `MIN_HOUSEHOLDS`, `AREA_MIN`, `AREA_MAX` (Actions 의 env 로도 덮어쓸 수 있음)
 - 임대 단지 제외: 같은 파일의 `EXCLUDE_SALE_TYPES` (기본값 `임대`). 바꾼 뒤 "단지 마스터 다시 만들기"로 실행
 - 주상복합 제외: 같은 파일의 `EXCLUDE_APT_TYPES` (기본값 `주상복합`). 바꾼 뒤 "단지 마스터 다시 만들기"로 실행
-- 분류와 상관없이 남길 단지: 같은 파일의 `ALWAYS_INCLUDE` (단지코드). K-apt 가 주상복합으로 분류했지만 일반 대단지인 경우에 씁니다. 바꾼 뒤 "단지 마스터 다시 만들기"로 실행
+- 기준과 상관없이 남길 단지: 같은 파일의 `ALWAYS_INCLUDE` (단지코드). 세대수·분양형태·단지 분류 기준을 건너뜁니다 (대상 지역 기준은 그대로). K-apt 가 주상복합으로 분류했지만 일반 대단지인 경우, 300세대 미만이지만 보고 싶은 단지에 씁니다. 바꾼 뒤 "단지 마스터 다시 만들기"로 실행
 - 단지 패널의 외부 링크: `docs/config.js` 의 `LINKS`
 - 수집 시각: `.github/workflows/collect.yml` 의 cron (UTC 기준)

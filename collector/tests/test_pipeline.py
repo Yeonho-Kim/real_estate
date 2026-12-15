@@ -671,14 +671,17 @@ def test_mixed_use_complexes_are_excluded(monkeypatch, tmp_data_dir):
 
 
 def test_always_include_overrides_type_exclusion(monkeypatch):
-    """사용자가 남기기로 한 단지는 주상복합·임대 분류여도 남는다. 세대수 기준은 그대로다."""
+    """사용자가 남기기로 한 단지는 주상복합·임대 분류나 세대수 미달이어도 남는다."""
     from collector.build_complexes import exclusion_reason
 
     assert "A12013003" in config.ALWAYS_INCLUDE and "A10024098" in config.ALWAYS_INCLUDE
     assert exclusion_reason(3293, "혼합", "주상복합", "DMC래미안e편한세상", "A12013003") is None
     assert exclusion_reason(959, "분양", "주상복합", "보라매자이 더 포레스트", "A10024098") is None
     assert exclusion_reason(3293, "혼합", "주상복합", "DMC래미안e편한세상", "OTHER") == "mixed_use"
-    assert exclusion_reason(100, "분양", "주상복합", "작은곳", "A12013003") == "households"
+    assert exclusion_reason(100, "분양", "주상복합", "작은곳", "A12013003") is None
+    assert "A15704015" in config.ALWAYS_INCLUDE                                       # 염창롯데캐슬 284세대
+    assert exclusion_reason(284, "", "", "염창롯데캐슬", "A15704015") is None
+    assert exclusion_reason(284, "", "", "염창롯데캐슬", "OTHER") == "households"
     monkeypatch.setattr(config, "ALWAYS_INCLUDE", {})
     assert exclusion_reason(3293, "혼합", "주상복합", "DMC래미안e편한세상", "A12013003") == "mixed_use"
 
@@ -1026,3 +1029,29 @@ def test_kakao_guard_stops_after_repeated_failures(monkeypatch):
     g2 = KakaoGuard()
     g2.run(fail); g2.run(lambda: 1); g2.run(fail)
     assert not g2.stopped and g2.errors == 2
+
+
+def test_always_include_small_complex_is_refetched_and_kept(monkeypatch, tmp_data_dir):
+    """세대수 미달로 저장돼 있던 단지도 ALWAYS_INCLUDE 에 넣으면 다음 재생성에서 들어온다."""
+    from collector import build_complexes
+    from collector.kapt_api import parse_basic
+
+    from .test_parsing import KAPT_BASIC_JSON
+
+    monkeypatch.setattr(config, "REGIONS", (config.REGION_BY_CODE["11500"],))
+    write_json(config.COMPLEXES_SKIPPED_FILE, {"items": [
+        {"kapt_code": "A15704015", "name": "염창롯데캐슬", "sgg_name": "강서구", "umd": "염창동", "households": 284,
+         "ho_count": 284, "sale_type": "", "apt_type": "", "address": "서울특별시 강서구 염창동 272-11 염창롯데캐슬", "reason": "households"},
+    ]})
+    monkeypatch.setattr(build_complexes, "fetch_list", lambda key, code: [{"kapt_code": "A15704015", "name": "염창롯데캐슬", "as3": "염창동"}])
+
+    def fake_basic(key, code):
+        data = json.loads(KAPT_BASIC_JSON)
+        data["response"]["body"]["item"].update(kaptCode=code, kaptName="염창롯데캐슬", kaptdaCnt=284, codeAptNm="아파트", codeSaleNm="분양",
+                                                kaptAddr="서울특별시 강서구 염창동 272-11 염창롯데캐슬", doroJuso="서울특별시 강서구 공항대로65길 21")
+        return parse_basic(json.dumps(data))
+
+    monkeypatch.setattr(build_complexes, "fetch_basic", fake_basic)
+    result = build_complexes.build("KEY", None)
+    assert [(c["kapt_code"], c["households"], c["jibun"]) for c in result] == [("A15704015", 284, "272-11")]
+    assert json.loads(config.COMPLEXES_SKIPPED_FILE.read_text())["items"] == []
