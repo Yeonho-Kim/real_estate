@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-14T09:25:45+09:00",
- "count": 252,
+ "generated_at": "2026-12-15T10:54:36+09:00",
+ "count": 253,
  "listed": {
   "마포구": 144,
   "서대문구": 97,
@@ -10,7 +10,7 @@
   "검단구": 132
  },
  "skipped": {
-  "households": 316,
+  "households": 315,
   "rental": 48,
   "mixed_use": 13,
   "hdong": 16,
@@ -4303,6 +4303,39 @@
    "addr_lng": 126.877396858267,
    "addr_source": "road",
    "place_dist": 49
+  },
+  {
+   "kapt_code": "A15704015",
+   "name": "염창롯데캐슬",
+   "address": "서울특별시 강서구 염창동 272-11 염창롯데캐슬",
+   "road_address": "서울특별시 강서구 공항대로65길 21",
+   "bjd_code": "1150010100",
+   "households": 284,
+   "ho_count": 284,
+   "dong_count": 5,
+   "approved": "2005-03-28",
+   "area_60": 0,
+   "area_85": 173,
+   "area_135": 111,
+   "sale_type": "분양",
+   "apt_type": "아파트",
+   "umd": "염창동",
+   "jibun": "272-11",
+   "sgg_code": "11500",
+   "sgg_name": "강서구",
+   "lat": 37.55076004904695,
+   "lng": 126.86835597013767,
+   "apt_seqs": [
+    "11500-464"
+   ],
+   "addr_lat": 37.550592015032,
+   "addr_lng": 126.869005951339,
+   "addr_source": "road",
+   "kakao_place_id": "8347502",
+   "kakao_place_name": "염창롯데캐슬아파트",
+   "geo_source": "place",
+   "place_dist": 60,
+   "geo_v": 2
   },
   {
    "kapt_code": "A15786420",

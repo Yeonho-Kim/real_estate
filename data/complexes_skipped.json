@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T09:25:45+09:00",
+ "generated_at": "2026-12-15T10:54:36+09:00",
  "note": "단지 마스터에서 제외한 단지. reason: households=세대수 미달, rental=임대 단지, mixed_use=주상복합, umd=대상 법정동이 아님, hdong=대상 행정동이 아님(예: 원당동이지만 아라동 밖), far=역 반경 밖(station_dists 는 역까지 직선거리 m), no_basic=기본정보 없음, not_fetched=일일 한도 초과로 아직 확인 못함(다음 실행에서 이어서 받음)",
  "min_households": 300,
  "exclude_sale_types": [
@@ -1020,18 +1020,6 @@
    "apt_type": "주상복합",
    "address": "서울특별시 강서구 등촌동 648-5 아임2030(청년주택)",
    "reason": "households"
-  },
-  {
-   "kapt_code": "A15704015",
-   "name": "염창롯데캐슬",
-   "sgg_name": "강서구",
-   "umd": "염창동",
-   "households": 284,
-   "ho_count": 284,
-   "address": "서울특별시 강서구 염창동 272-11 염창롯데캐슬",
-   "reason": "households",
-   "sale_type": "",
-   "apt_type": ""
   },
   {
    "kapt_code": "A15786314",
