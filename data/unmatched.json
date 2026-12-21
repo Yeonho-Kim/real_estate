@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T01:26:51+09:00",
+ "updated_at": "2026-12-21T11:15:50+09:00",
  "note": "단지에 연결하지 못한 거래. 300세대 미만 단지면 정상(data/complexes_skipped.json 에서 확인). 300세대 이상인데 여기 있으면 collector/overrides.json 에 \"apt_seq 값\": \"단지코드\" 를 추가한다 (단지코드는 data/complexes.json). road 는 거래 자료의 도로명 주소.",
  "items": [
   {
@@ -67,9 +67,9 @@
   },
   {
    "where": "강서구|마곡동|741|마곡엠밸리8단지",
-   "count": 112,
+   "count": 113,
    "sales": 2,
-   "rents": 110,
+   "rents": 111,
    "apt_seq": "11500-7419",
    "road": "마곡서1로 81",
    "build_year": 2016
